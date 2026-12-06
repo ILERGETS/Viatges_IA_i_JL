@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vitoria-Gasteiz i la Rioja Alavesa — Nadal 2026/27</title>
+  <style>
+/* CSS canonic — incrustar al <style> del HTML de viatge.
+   Mode pantalla: body.section-view (pas 9). Impressió: tot el document visible. */
+
+:root {
+  /* Paleta editorial — estrictament restringida */
+  --ink:              #1a1410;   /* tinta principal — text, línies fortes, botons */
+  --ink-soft:         #322922;   /* tinta cos de text, notes, descripcions */
+  --ink-mute:         #5c503f;   /* tinta secundària — metadades, capçaleres taules */
+  --paper:            #faf6ed;   /* fons crema principal — body background */
+  --paper-warm:       #f0e8d4;   /* fons crema càlid — capçaleres de dia (.day-header) */
+  --rule:             #d6cab2;   /* línies divisòries fortes */
+  --rule-soft:        #ebe2cc;   /* línies divisòries suaus — entre files de taula */
+  --terracotta:       #a8421e;   /* accent únic — números, hores, imports, highlights */
+  --terracotta-dark:  #7a2d14;   /* hover de terracota */
+  --terracotta-tint:  #f0d6c5;   /* terracota molt clar — sobre fons foscos (nav, footer) */
+  --ocean:            #1d3346;   /* marí — NOMÉS nav superior/inferior i links externs */
+  --ocean-soft:       #c3cfdb;   /* marí clar — links externs hover subtil */
+  --gold:             #a87f30;   /* or — NOMÉS línia lateral de caixes gastronòmiques */
+ 
+  --serif:      'Cormorant Garamond', Georgia, serif;
+  --sans:       'Barlow', sans-serif;
+  --condensed:  'Barlow Condensed', sans-serif;
+ 
+  --pad-x: 80px;   /* padding horitzontal de la portada */
+}
+ 
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  padding-top: 56px;    /* reserva espai per la barra de nav superior fixa */
+  padding-bottom: 52px; /* reserva espai per la barra inferior fixa */
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
+img, .day-photo, .route-svg-wrap svg { max-width: 100%; }
+.budget-box, .km-table, .route-svg-wrap { max-width: 100%; overflow-x: auto; }
+ 
+::selection {
+  background: var(--terracotta-tint);
+  color: var(--terracotta-dark);
+}
+ 
+/* ─── BARRA DE NAVEGACIÓ SUPERIOR FIXA ─── */
+.day-nav-top {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--ink);
+  display: flex; overflow-x: auto;
+  scrollbar-width: none;
+  height: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.day-nav-top::-webkit-scrollbar { display: none; }
+.day-nav-top a {
+  flex-shrink: 0; display: flex; align-items: center; gap: 12px;
+  padding: 0 22px; text-decoration: none;
+  color: rgba(255,255,255,0.55);
+  font-family: var(--condensed);
+  font-size: 11.5px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  transition: color 0.2s, background 0.2s;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255,255,255,0.05);
+  flex-direction: row; line-height: 1;
+}
+.day-nav-top a span.nav-day {
+  font-family: var(--serif);
+  font-style: italic; font-size: 22px; font-weight: 400;
+  color: var(--terracotta);
+  line-height: 1; letter-spacing: -0.02em; margin: 0;
+}
+.day-nav-top a:hover { color: var(--paper); background: rgba(255,255,255,0.04); }
+.day-nav-top a.active { color: var(--paper); background: rgba(168,66,30,0.18); }
+ 
+/* ─── PORTADA CINEMATOGRÀFICA ─── */
+.cover {
+  margin-top: -56px;   /* compensa el padding-top del body */
+  min-height: 100vh;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0;
+  /* Gradients de suport per si la imatge tarda a carregar */
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 25%, rgba(168,66,30,0.20) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 15% 80%, rgba(168,127,48,0.12) 0%, transparent 65%),
+    linear-gradient(170deg, #1a2638 0%, #0f1722 100%);
+  color: var(--paper);
+}
+.cover-image {
+  position: absolute; inset: 0;
+  /* La foto de portada s'incrusta aquí com a background-image en Base64 */
+  background-size: cover;
+  background-position: center 42%;
+  filter: saturate(0.82) contrast(1.02);
+}
+/* La cover-image ha de tenir sempre un degradat per llegibilitat: */
+/* background-image: linear-gradient(...), url('data:image/jpeg;base64,...'); */
+/* El degradat va primer: */
+/* linear-gradient(180deg, rgba(10,14,22,0.55) 0%, rgba(10,14,22,0.20) 35%, rgba(10,14,22,0.55) 70%, rgba(10,14,22,0.96) 100%) */
+ 
+.cover-inner {
+  position: relative; z-index: 2;
+  padding: 88px var(--pad-x) 130px;
+  max-width: 1180px; width: 100%; margin: 0 auto;
+}
+.cover-eyebrow {
+  font-family: var(--condensed);
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 16px;
+}
+.cover-eyebrow::before {
+  content: ''; display: inline-block;
+  width: 32px; height: 1px;
+  background: var(--terracotta); flex-shrink: 0;
+}
+.cover-title {
+  font-family: var(--serif);
+  font-size: clamp(64px, 9vw, 132px);
+  font-weight: 300; color: var(--paper);
+  line-height: 0.95; letter-spacing: -0.025em;
+  margin-bottom: 20px;
+}
+.cover-title em {
+  font-style: italic; font-weight: 300;
+  color: var(--paper); letter-spacing: -0.005em;
+}
+.cover-subtitle {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.1vw, 30px);
+  font-weight: 300; font-style: italic;
+  color: rgba(255,255,255,0.82);
+  margin-bottom: 56px; letter-spacing: 0;
+}
+.cover-rule { display: none; }  /* reservat per ús futur, ara ocult */
+.cover-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.18);
+  padding-top: 28px;
+  max-width: 940px;
+}
+.cover-meta-item {
+  padding: 8px 28px 8px 0;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.cover-meta-item:nth-child(3n) { border-right: none; padding-right: 0; }
+.cover-meta-item:nth-child(n+4) {
+  padding-top: 22px; margin-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.cover-meta-item label {
+  font-family: var(--condensed);
+  font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--terracotta-tint);
+  display: block; margin-bottom: 8px;
+}
+.cover-meta-item span {
+  font-family: var(--serif);
+  font-size: 18px; font-weight: 400;
+  color: var(--paper); font-style: italic;
+  line-height: 1.35; display: block;
+}
+ 
+/* ─── CONTENIDOR PRINCIPAL ─── */
+.content {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 84px 56px 64px;
+}
+ 
+/* ─── TAULA DE CONTINGUTS (TOC) ─── */
+.toc {
+  background: transparent;
+  margin: 0 0 32px;
+  border-top: 1px solid var(--ink);      /* línia superior gruixuda */
+  border-bottom: 1px solid var(--rule);  /* línia inferior suau */
+  padding: 36px 0 28px;
+}
+.toc h3 {
+  font-family: var(--condensed);
+  font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.34em; text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 28px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 56px;
+}
+.toc-item {
+  display: flex; align-items: baseline; gap: 16px;
+  color: var(--ink); text-decoration: none;
+  padding: 10px 0;
+  border-bottom: 1px dotted var(--rule);
+  transition: color 0.15s, padding 0.15s;
+}
+.toc-item:hover { color: var(--terracotta); padding-left: 6px; }
+.toc-num {
+  font-family: var(--serif); font-style: italic;
+  font-size: 22px; font-weight: 400;
+  color: var(--terracotta); flex-shrink: 0;
+  line-height: 1; width: 24px;
+}
+.toc-text {
+  font-family: var(--sans);
+  font-size: 13.5px; font-weight: 400;
+  letter-spacing: 0.01em; flex: 1;
+}
+.toc-dots { display: none; }
+ 
+/* ─── CAPÇALERES DE SECCIÓ ─── */
+.section-header {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: end;
+  gap: 28px;
+  margin: 88px 0 36px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ink);
+}
+.section-number {
+  font-family: var(--serif); font-style: italic;
+  font-size: 104px; font-weight: 300;
+  line-height: 0.82;
+  color: var(--terracotta);
+  letter-spacing: -0.04em; text-align: left;
+}
+.section-title-group h2 {
+  font-family: var(--serif);
+  font-size: 46px; font-weight: 400;
+  color: var(--ink);
+  line-height: 1.05; letter-spacing: -0.015em;
+}
+.section-title-group p {
+  font-family: var(--condensed);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--ink-mute); margin-top: 12px;
+}
+ 
+/* ─── TEXTOS INTRODUCTORIS ─── */
+p.intro {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 400; font-style: italic;
+  color: var(--ink-soft); line-height: 1.55;
+  margin: 8px 0 28px; max-width: 720px;
+}
+ 
+/* ─── SUBTÍTOLS DE SUBAPARTAT (h3.sub) ─── */
+h3.sub {
+  font-family: var(--condensed);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: 48px 0 18px;
+  padding-bottom: 0; border-bottom: none;
+  position: relative; padding-left: 36px;
+}
+h3.sub::before {
+  content: ''; position: absolute;
+  left: 0; top: 50%;
+  width: 24px; height: 1px;
+  background: var(--terracotta);
+}
+ 
+/* ─── TARGETA DE DIA ─── */
+.day-card {
+  margin-bottom: 56px;
+  border: none; background: transparent;
+}
+.day-photo-wrap {
+  position: relative; overflow: hidden;
+  max-height: 380px; margin-bottom: 0;
+}
+.day-photo {
+  width: 100%; height: 380px;
+  object-fit: cover; display: block;
+  filter: saturate(0.9);
+  transition: filter 0.4s;
+}
+.day-photo:hover { filter: saturate(1.05); }
+.day-photo-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, transparent 100%);
+  padding: 64px 32px 20px;
+  font-family: var(--serif); font-style: italic;
+  font-size: 14.5px; color: rgba(255,255,255,0.94);
+  letter-spacing: 0.01em;
+}
+ 
+.day-header {
+  background: var(--paper-warm);
+  padding: 26px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.day-label {
+  font-family: var(--condensed);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--terracotta); margin-bottom: 8px;
+}
+.day-title {
+  font-family: var(--serif);
+  font-size: 32px; font-weight: 400;
+  color: var(--ink); line-height: 1.05; letter-spacing: -0.01em;
+}
+.day-date {
+  font-family: var(--serif);
+  font-size: 14.5px; font-weight: 400;
+  color: var(--ink-mute); margin-top: 6px; font-style: italic;
+}
+.day-km { text-align: right; }
+.day-km-value {
+  font-family: var(--serif); font-style: italic;
+  font-size: 54px; font-weight: 300;
+  color: var(--terracotta); line-height: 0.9; letter-spacing: -0.03em;
+}
+.day-km-label {
+  font-family: var(--condensed);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--ink-mute); margin-top: 6px;
+}
+ 
+/* ─── INDICADOR DE KM A PEU (nou a v9) ─── */
+/* Segona xifra petita sota el km de trajecte, per als km caminats del dia.
+   S'afegeix a .day-km, sota .day-km-label. Si el dia supera el límit orientatiu
+   (veure NIVELL 1 — RITME DEL VIATGE), afegeix la classe "over-limit" per marcar-ho
+   visualment sense alarmisme (mateix color terracota d'avís, no vermell). */
+.day-km-walk {
+  margin-top: 14px; padding-top: 10px;
+  border-top: 1px solid var(--rule-soft);
+}
+.day-km-walk-value {
+  font-family: var(--serif); font-style: italic;
+  font-size: 22px; font-weight: 400;
+  color: var(--ink-soft); line-height: 1;
+}
+.day-km-walk-label {
+  font-family: var(--condensed);
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-mute); margin-top: 4px;
+}
+.day-km.over-limit .day-km-walk-value { color: var(--terracotta); }
+.day-km.over-limit .day-km-walk-label::after {
+  content: ' · per sobre del límit del dia';
+  color: var(--terracotta);
+}
+ 
+.day-intro {
+  background: transparent !important;
+  border-top: none !important;
+  padding: 24px 0 8px !important;
+  font-family: var(--serif);
+  font-size: 18px; font-style: italic;
+  color: var(--ink-soft); font-weight: 400;
+  line-height: 1.55; max-width: 760px;
+}
+ 
+/* ─── BOTÓ GOOGLE MAPS (.gmaps-btn) ─── */
+/* Contenidor del botó: padding: 12px 32px 16px; background transparent */
+.gmaps-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink);
+  font-family: var(--condensed);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 10px 20px; text-decoration: none;
+  margin: 14px 0 0;
+  transition: all 0.2s;
+  cursor: pointer; border-radius: 0;
+}
+.gmaps-btn:hover { background: var(--ink) !important; color: var(--paper) !important; }
+.gmaps-btn svg { flex-shrink: 0; }
+.gmaps-btn svg path { fill: currentColor !important; }
+/* ─── ITINERARI A PEU AMB ESQUEMA IL·LUSTRATIU (.route-block) ─── */
+/* Un bloc per tram (matí/tarda) quan hi ha prou punts d'interès pel camí.
+   Veure NIVELL 1 per al criteri de quan generar-ho. L'esquema SVG és propi
+   i il·lustratiu, NO un mapa geogràfic real ni a escala. */
+.route-block { margin: 32px 0 40px; }
+.route-block h3.sub { margin-top: 0; }
+.route-svg-wrap {
+  background: var(--paper-warm); padding: 28px 24px 20px;
+  margin: 12px 0 24px; border: 1px solid var(--rule);
+}
+.route-svg-wrap svg { width: 100%; height: auto; display: block; }
+.route-point-circle { fill: var(--terracotta); stroke: var(--paper-warm); stroke-width: 3; }
+.route-point-num {
+  font-family: var(--sans); font-size: 13px; font-weight: 700;
+  fill: var(--paper); text-anchor: middle; dominant-baseline: central;
+}
+.route-path { fill: none; stroke: var(--ink-mute); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.route-list { list-style: none; padding: 0; margin: 0 0 20px; }
+.route-list li {
+  display: flex; gap: 16px; padding: 14px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 14px; line-height: 1.6; color: var(--ink-soft);
+}
+.route-list li:last-child { border-bottom: none; }
+.route-num {
+  flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--terracotta); color: var(--paper);
+  font-family: var(--sans); font-weight: 700; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+.route-list strong { color: var(--ink); font-weight: 600; }
+.route-num.principal { position: relative; } /* punt principal, veure NIVELL 1 */
+.route-num.principal::after {
+  content: "*"; position: absolute; top: -6px; right: -4px;
+  font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--terracotta);
+}
+/* Capçalera integrada d'hora/preu/reserva dins d'una entrada de .route-list
+   (nou a v26) — substitueix la fila duplicada que abans hi hauria a una taula
+   .schedule a part per als punts que ja són del recorregut. NOMÉS als punts
+   amb hora fixa dins el pla (reserva, franja horària concreta); els punts
+   sense hora fixa (curiositats de pas) no porten aquesta capçalera. */
+.route-item-header {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 3px;
+}
+.route-time {
+  font-family: var(--condensed); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; color: var(--terracotta); flex-shrink: 0;
+}
+.route-cost {
+  font-family: var(--condensed); font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-mute); margin-left: auto;
+  white-space: nowrap;
+}
+.route-cost .cost-amount {
+  font-family: var(--serif); font-style: italic; color: var(--terracotta);
+  font-size: 14px; margin-left: 4px;
+}
+/* ─── ALTERNATIVES DE RESTAURANT EN LÍNIA (nou a v27) ─── */
+/* Botó "Alternatives" a la capçalera d'un àpat, que desplega les 3 propostes
+   just allà mateix (mai en una secció a part més avall). SEMPRE present a tot
+   àpat, encara que ja hi hagi un local triat i reservat. */
+.alt-restaurants { display: inline; margin-left: 8px; }
+.alt-restaurants summary {
+  display: inline !important; cursor: pointer; white-space: nowrap;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: var(--condensed); font-weight: 600;
+  color: var(--ink-mute); border: 1px solid var(--rule); border-radius: 3px;
+  padding: 2px 7px !important; gap: 0 !important;
+}
+.alt-restaurants summary:hover { color: var(--terracotta); border-color: var(--terracotta); }
+.alt-restaurants summary::before { content: ''; }
+.alt-restaurants .resto-grid { margin-top: 12px; }
+/* ─── FILA D'ACCIONS DEL RECORREGUT: Google Maps + Pressupost (v29) ─── */
+/* Mateixa línia, MATEIXA alçada (48px). La taula del pressupost NO estira el
+   botó de Maps: .budget-toggle és display:contents i la caixa va a la fila 2. */
+.route-actions-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  margin: 4px 0 28px;
+  width: 100%;
+}
+.route-actions-row .gmaps-btn,
+.route-actions-row .budget-toggle summary {
+  margin: 0 !important;
+  box-sizing: border-box;
+  min-height: 48px;
+  height: 48px;
+  padding: 0 20px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  line-height: 1;
+  overflow: hidden;
+}
+.route-actions-row .gmaps-btn { width: 100%; }
+.route-actions-row .budget-toggle { display: contents; }
+.budget-toggle summary {
+  cursor: pointer; list-style: none;
+  font-family: var(--condensed); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
+  border: 1px solid var(--ink); background: transparent;
+  transition: background 0.15s, color 0.15s;
+}
+.budget-toggle summary::-webkit-details-marker { display: none; }
+.budget-toggle summary:hover { background: var(--ink); color: var(--paper); }
+.budget-toggle[open] summary { background: var(--ink); color: var(--paper); }
+.route-actions-row .budget-toggle .budget-box {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 8px 0 0;
+}
+/* Desplegable cultural INTEGRAT dins d'una entrada de .route-list (nou a v25),
+   amb el "Saber-ne més" a la MATEIXA línia que la descripció (nou a v26 —
+   abans quedava en una línia a part, ara flueix en línia gràcies a
+   display:inline al <details> i al <summary>). IMPORTANT: cal !important a
+   `display` (i a `padding`/`gap`) perquè la regla base `.culture-toggle summary`
+   (definida amb display:flex per als desplegables normals) té la MATEIXA
+   especificitat i, per ordre de declaració al full d'estils, guanyaria per
+   damunt d'aquesta si no es força — comprovat amb un cas real on el "Saber-ne
+   més" saltava de línia igualment tot i haver posat display:inline sense
+   !important. */
+.route-culture { display: inline; margin-left: 6px; }
+.route-culture summary {
+  display: inline !important; cursor: pointer; white-space: nowrap;
+  font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: var(--condensed); color: var(--terracotta); font-weight: 600;
+  padding: 0 !important; gap: 0 !important;
+}
+.route-culture summary::before { content: '+ '; }
+.route-culture[open] summary::before { content: '– '; }
+.route-culture .culture-body { display: block; padding-left: 0; margin-top: 10px; }
+ 
+/* ─── RUTA AEROPORT ↔ ALLOTJAMENT (nou a v16) ─── */
+/* Format Google Maps de "direccions" (origen → destí), NO una simple ubicació —
+   veure NIVELL 1, secció transport, apartat "trasllats aeroport ↔ allotjament".
+   Sintaxi: https://www.google.com/maps/dir/?api=1&origin=ORIGEN&destination=DESTI&travelmode=transit
+   — origin/destination: nom del lloc amb + en lloc d'espais (URL encoding)
+   — travelmode=transit: preselecciona transport públic (el més útil per a l'usuari)
+   S'insereix com un .gmaps-btn normal, reutilitzant el mateix component visual,
+   dins la fila d'horari del trasllat (schedule-notes) o com a botó independent
+   igual que la ruta general del dia:
+ 
+  <a href="https://www.google.com/maps/dir/?api=1&origin=Aeroporto+Francisco+S%C3%A1+Carneiro&destination=[Zona/adreça allotjament]&travelmode=transit" target="_blank" class="gmaps-btn">
+    <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+    Veure ruta a Google Maps
+  </a>
+ 
+Dia d'arribada: origin = aeroport, destination = zona/adreça de l'allotjament.
+Dia de sortida: invertit (origin = allotjament, destination = aeroport).
+Viatge multi-ciutat (CAS B): un d'aquests per cada tram, del punt d'arribada
+(aeroport/estació d'aquella ciutat) fins a l'hotel corresponent d'aquell tram.
+ 
+/* ─── TAULA D'HORARIS ─── */
+.schedule {
+  width: 100%; border-collapse: collapse;
+  margin-top: 10px;
+}
+.schedule tr { background: transparent !important; }
+.schedule td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--rule-soft) !important;
+  border-left: none !important;
+  vertical-align: top;
+  padding: 20px 16px !important;
+}
+.schedule td:first-child { padding-left: 0 !important; }
+.schedule td:last-child { padding-right: 0 !important; }
+.schedule tr:last-child td { border-bottom: none !important; }
+ 
+.schedule-time {
+  font-family: var(--serif) !important; font-style: italic;
+  font-size: 24px !important; font-weight: 400 !important;
+  color: var(--terracotta) !important;
+  white-space: nowrap; width: 92px;
+  letter-spacing: -0.01em;
+}
+.schedule-place {
+  font-family: var(--sans) !important;
+  font-size: 14px !important; font-weight: 600 !important;
+  color: var(--ink) !important;
+  width: 230px; letter-spacing: 0.01em; line-height: 1.4 !important;
+}
+.schedule-place.highlight { color: var(--terracotta) !important; }
+.schedule-notes {
+  font-family: var(--sans);
+  font-size: 13.5px; font-weight: 400;
+  color: var(--ink-soft); line-height: 1.6 !important;
+}
+/* Quarta columna — cost: */
+.schedule-cost {
+  font-family: var(--condensed);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-mute);
+  text-align: right; white-space: nowrap;
+  vertical-align: top;
+  padding: 20px 0 20px 16px !important;
+  line-height: 1.5;
+}
+.schedule-cost .cost-amount {
+  font-family: var(--serif); font-style: italic;
+  font-size: 17px; font-weight: 400;
+  color: var(--terracotta);
+  display: block; margin-top: 4px; letter-spacing: -0.01em;
+}
+ 
+/* ─── BADGE DE RESERVA ─── */
+.reserve-badge {
+  display: inline-block;
+  background: transparent;
+  border: 1px solid var(--terracotta);
+  color: var(--terracotta);
+  font-family: var(--condensed);
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 2px 8px;
+  margin-left: 8px; vertical-align: middle; line-height: 1.7;
+}
+.reserve-badge a { color: inherit !important; text-decoration: none; }
+ 
+/* ─── CAIXES D'AVÍS ─── */
+.box {
+  padding: 22px 28px; margin: 28px 0;
+  border-left: 2px solid var(--ink);
+  background: transparent;
+  font-size: 14px; line-height: 1.65;
+  color: var(--ink-soft);
+  font-family: var(--sans); font-weight: 400;
+}
+.box strong { font-weight: 600; color: var(--ink); }
+.box-warn  { border-left-color: var(--terracotta); }
+.box-info  { border-left-color: var(--ocean); }
+.box-food,
+.box-gold  { border-left-color: var(--gold); }
+.box-label {
+  font-family: var(--condensed);
+  font-weight: 600; font-size: 10.5px;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  margin-bottom: 10px; display: block; color: var(--ink);
+}
+.box-warn .box-label { color: var(--terracotta); }
+.box-info .box-label { color: var(--ocean); }
+.box-food .box-label,
+.box-gold .box-label { color: var(--gold); }
+ 
+/* ─── GRAELLES D'URGENTS, RESTAURANTS I ALLOTJAMENT ─── */
+/* .resto-grid/.resto-row és genèric: es reutilitza tant per a "3 alternatives de
+   restaurant" com per a "3 opcions d'hotel" (mateixes columnes: nom, preu/categoria,
+   adreça i contacte). No cal cap classe nova per als hotels. */
+.urgents-grid, .resto-grid {
+  display: block; border: none; margin: 16px 0 32px;
+  border-top: 1px solid var(--ink);
+}
+.urgent-row, .resto-row {
+  border-bottom: 1px solid var(--rule);
+  display: grid; background: transparent !important;
+}
+.urgent-row { grid-template-columns: 1.8fr 1.4fr 1.1fr 1fr; } /* 4 columnes: nom, enllaç, dia i hora, nivell — nou a v17 */
+.resto-row  { grid-template-columns: 2fr 1.2fr 1.6fr; }
+.urgent-row.header, .resto-row.header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--rule);
+}
+.urgent-row.header .urgent-cell,
+.resto-row.header .resto-cell {
+  color: var(--ink-mute) !important;
+  font-family: var(--condensed) !important;
+  font-size: 10px !important; font-weight: 600 !important;
+  letter-spacing: 0.26em !important; text-transform: uppercase;
+  background: transparent !important;
+  padding: 12px 20px 12px 0;
+}
+.urgent-cell, .resto-cell {
+  padding: 18px 24px 18px 0;
+  font-size: 13.5px; background: transparent !important;
+  border-right: none !important; color: var(--ink-soft);
+  line-height: 1.55; font-family: var(--sans);
+}
+.urgent-cell:last-child, .resto-cell:last-child { padding-right: 0; }
+.urgent-name { font-weight: 600; color: var(--ink); font-family: var(--sans); }
+.urgent-web  { color: var(--ocean); font-size: 12.5px; font-style: italic; }
+.urgent-level { font-size: 12px; font-family: var(--condensed); letter-spacing: 0.08em; }
+ 
+/* ─── TAULA DE KM I DISTÀNCIES (.km-table) ─── */
+/* Usada a la secció "Resum de sortida" per a la taula d'itinerari dia a dia
+   amb l'activitat principal i els km a peu de cada dia — veure PESTANYA
+   "RESUM DE SORTIDA" més avall per a l'exemple HTML complet. */
+.km-table {
+  width: 100%; border-collapse: collapse;
+  margin: 16px 0 8px; border: none;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.km-table th {
+  background: transparent !important;
+  color: var(--ink-mute) !important;
+  font-family: var(--condensed) !important;
+  font-size: 10px !important; font-weight: 600 !important;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  padding: 14px 16px; text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+.km-table th:last-child { text-align: right; } /* alinea "Km a peu" amb els números (nou a v14) */
+.km-table td {
+  padding: 14px 16px; font-size: 13.5px;
+  background: transparent !important;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top; color: var(--ink-soft);
+  font-family: var(--sans); font-weight: 400;
+}
+.km-table td strong { color: var(--ink); font-weight: 600; }
+.km-table tr:last-child td { border-bottom: none; }
+.km-table tr.total td {
+  background: transparent !important; color: var(--ink) !important;
+  font-weight: 600 !important; font-family: var(--condensed) !important;
+  font-size: 12px !important; letter-spacing: 0.16em; text-transform: uppercase;
+  border-top: 1px solid var(--ink); padding: 18px 16px;
+}
+.km-num {
+  font-family: var(--serif) !important; font-style: italic !important;
+  font-weight: 400 !important; color: var(--terracotta) !important;
+  font-size: 22px !important; text-align: right; letter-spacing: -0.01em;
+}
+.km-table tr.total .km-num {
+  color: var(--terracotta) !important; font-size: 24px !important;
+  font-style: italic !important;
+}
+ 
+/* ─── TARGETES DE VILLA / MONUMENT ─── */
+.villa-card {
+  border: none; border-top: 1px solid var(--rule);
+  margin-bottom: 0;
+  display: grid; grid-template-columns: 1fr;
+  padding: 28px 0; background: transparent;
+}
+.villa-card:last-child { border-bottom: 1px solid var(--rule); }
+.villa-day-bar { display: none; }
+.villa-content { padding: 0; }
+.villa-header {
+  display: flex; justify-content: space-between;
+  align-items: baseline; margin-bottom: 18px;
+  gap: 28px; flex-wrap: wrap;
+}
+.villa-name {
+  font-family: var(--serif);
+  font-size: 28px; font-weight: 400;
+  color: var(--ink); letter-spacing: -0.01em; line-height: 1.25;
+  flex: 1 1 auto; min-width: 0;
+}
+.villa-name span {
+  color: var(--ink-mute) !important; font-style: italic !important;
+  font-size: 18px !important; font-weight: 300 !important;
+}
+.villa-when {
+  font-family: var(--condensed);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--terracotta); white-space: nowrap; flex-shrink: 0;
+}
+.villa-desc {
+  font-size: 16px; line-height: 1.65;
+  color: var(--ink-soft); font-style: italic;
+  font-family: var(--serif); font-weight: 400; max-width: 760px;
+}
+ 
+/* ─── GRAELLA GASTRONÒMICA ─── */
+.gastro-grid {
+  display: grid; grid-template-columns: 1fr 2fr;
+  gap: 0; border: none;
+  border-top: 1px solid var(--ink);
+  margin: 16px 0 28px;
+}
+.gastro-zone {
+  background: transparent !important; color: var(--ink) !important;
+  padding: 24px 24px 24px 0 !important;
+  font-family: var(--serif) !important;
+  font-size: 26px !important; font-weight: 400 !important;
+  border-bottom: 1px solid var(--rule);
+  display: flex; align-items: flex-start;
+  letter-spacing: -0.01em; font-style: italic;
+}
+.gastro-dishes {
+  padding: 24px 0 24px 24px;
+  font-size: 13.5px; line-height: 1.7; color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+  background: transparent !important; font-weight: 400;
+  border-left: 1px solid var(--rule);
+}
+.gastro-dishes strong { color: var(--ink); font-weight: 600; }
+ 
+/* ─── LLISTES DE CONSELLS ─── */
+ul.tips { list-style: none; padding: 0; margin: 18px 0 28px; }
+ul.tips li {
+  padding: 16px 0 16px 32px;
+  font-size: 14px; line-height: 1.6;
+  border-bottom: 1px solid var(--rule-soft);
+  position: relative; color: var(--ink-soft); font-weight: 400;
+}
+ul.tips li::before {
+  content: '—'; position: absolute; left: 0; top: 14px;
+  color: var(--terracotta); font-weight: 400;
+  font-family: var(--serif); font-size: 18px;
+}
+ul.tips li strong { color: var(--ink); font-weight: 600; }
+ 
+/* ─── BLOC DE PRESSUPOST ─── */
+.budget-box {
+  margin: 36px 0 12px;
+  border: none !important;
+  border-top: 1px solid var(--ink) !important;
+  border-bottom: 1px solid var(--ink) !important;
+}
+.budget-header {
+  background: transparent !important;
+  padding: 18px 0 14px !important;
+  font-family: var(--condensed) !important;
+  font-size: 11px !important; font-weight: 600 !important;
+  letter-spacing: 0.3em !important; text-transform: uppercase !important;
+  color: var(--ink-mute) !important;
+  border-bottom: 1px solid var(--rule) !important;
+}
+.budget-table { width: 100%; border-collapse: collapse; }
+.budget-table tr { background: transparent !important; }
+.budget-table td {
+  padding: 13px 16px 13px 0 !important;
+  font-size: 13.5px !important;
+  border-bottom: 1px solid var(--rule-soft) !important;
+  color: var(--ink-soft) !important; background: transparent !important;
+  font-family: var(--sans) !important; font-weight: 400 !important;
+}
+.budget-table td:first-child { padding-left: 0 !important; }
+.budget-table td:last-child {
+  text-align: right;
+  font-family: var(--serif) !important; font-style: italic !important;
+  font-weight: 400 !important; font-size: 17px !important;
+  color: var(--terracotta) !important; white-space: nowrap;
+  padding-right: 0 !important;
+}
+/* Fila de capçalera interna de la taula de pressupost */
+.budget-table tr:first-child td {
+  background: transparent !important; color: var(--ink-mute) !important;
+  font-family: var(--condensed) !important;
+  font-size: 10px !important; font-weight: 600 !important;
+  letter-spacing: 0.24em !important; text-transform: uppercase !important;
+  border-bottom: 1px solid var(--rule) !important;
+  padding: 14px 16px 14px 0 !important;
+  font-style: normal !important; text-align: left !important;
+}
+.budget-table tr:first-child td:last-child,
+.budget-table tr:first-child td:nth-last-child(-n+2) { text-align: right !important; }
+.budget-table tr:first-child td:first-child,
+.budget-table tr:first-child td:nth-child(2) { text-align: left !important; }
+/* Fila TOTAL */
+.budget-table tr.budget-total td {
+  background: transparent !important; color: var(--ink) !important;
+  font-weight: 600 !important; font-family: var(--condensed) !important;
+  font-size: 12px !important; letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  border-top: 1px solid var(--ink) !important; border-bottom: none !important;
+  padding-top: 18px !important; font-style: normal !important;
+}
+.budget-table tr.budget-total td strong { font-weight: 600; }
+.budget-table tr.budget-total td:last-child {
+  color: var(--terracotta) !important; font-family: var(--serif) !important;
+  font-style: italic !important; font-size: 22px !important;
+  font-weight: 400 !important; letter-spacing: -0.01em; text-transform: none !important;
+}
+.budget-note {
+  font-size: 12px !important; color: var(--ink-mute) !important;
+  font-style: italic !important; padding: 12px 0 !important;
+  background: transparent !important; border-top: none !important;
+  font-family: var(--serif) !important;
+}
+ 
+/* ─── ELEMENTS ADDICIONALS ─── */
+.divider { display: none; }    /* separadors entre seccions — ara invisible, reservat */
+hr.thin { border: none; border-top: 1px solid var(--rule); margin: 32px 0; }
+ 
+/* ─── LINKS EXTERNS (.ext) ─── */
+a.ext {
+  color: inherit; text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  transition: border-color 0.15s, color 0.15s;
+  padding-bottom: 1px;
+}
+a.ext:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+/* Ajustos contextuals de .ext per evitar sobrescriptures de color: */
+.schedule-place a.ext { color: inherit !important; font-weight: inherit !important; border-bottom-color: var(--rule); }
+.schedule-place a.ext:hover { color: var(--terracotta) !important; border-bottom-color: var(--terracotta); }
+.urgent-web a.ext { color: var(--ocean); border-bottom-color: var(--ocean-soft); }
+.villa-name a.ext { color: inherit; border-bottom: none; }
+.villa-name a.ext:hover { color: var(--terracotta); }
+ 
+/* ─── DESPLEGABLE DE CONTEXT CULTURAL (.culture-toggle) ─── */
+/* Un per monument/lloc rellevant, sota "Per aprofundir-hi" (h3.sub) al final
+   dels horaris de cada dia. Veure NIVELL 1 per al contingut i extensió. */
+.culture-toggle { margin: 18px 0 6px; border-top: 1px solid var(--rule-soft); padding-top: 4px; }
+.culture-toggle summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0; font-family: var(--condensed);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--terracotta); transition: color 0.15s;
+}
+.culture-toggle summary::-webkit-details-marker { display: none; }
+.culture-toggle summary::before {
+  content: '+'; font-family: var(--serif); font-size: 18px; font-weight: 400;
+  line-height: 1; width: 16px; text-align: center; flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.culture-toggle[open] summary::before { content: '–'; }
+.culture-toggle summary:hover { color: var(--terracotta-dark); }
+.culture-body {
+  padding: 6px 4px 22px 26px;
+  font-family: var(--serif); font-size: 15.5px; line-height: 1.75;
+  color: var(--ink-soft); max-width: 740px;
+  border-left: 1px solid var(--rule-soft); margin-left: 7px;
+}
+.culture-body h4 {
+  font-family: var(--condensed); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-mute);
+  margin: 18px 0 6px;
+}
+.culture-body h4:first-child { margin-top: 0; }
+.culture-body p { margin-bottom: 10px; }
+.culture-body strong { color: var(--ink); font-weight: 600; }
+.culture-links {
+  margin-top: 14px; padding-top: 12px; border-top: 1px dotted var(--rule);
+  font-family: var(--sans); font-size: 12.5px; font-style: normal;
+  display: flex; flex-wrap: wrap; gap: 6px 18px;
+}
+.culture-links a { color: var(--ocean); border-bottom-color: var(--ocean-soft); }
+ 
+/* ─── BARRA DE NAVEGACIÓ INFERIOR FIXA ─── */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--ink);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: stretch; height: 52px;
+}
+.bottom-bar a {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  gap: 10px; text-decoration: none;
+  color: rgba(255,255,255,0.62);
+  font-family: var(--condensed);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  transition: all 0.2s; padding: 0 16px;
+}
+.bottom-bar a:hover { background: rgba(255,255,255,0.05); color: var(--paper); }
+.bottom-bar a.disabled { color: rgba(255,255,255,0.18); pointer-events: none; }
+.bottom-bar .bar-prev {
+  border-right: 1px solid rgba(255,255,255,0.08);
+  justify-content: flex-start; padding-left: 28px;
+}
+.bottom-bar .bar-next {
+  border-left: 1px solid rgba(255,255,255,0.08);
+  justify-content: flex-end; padding-right: 28px;
+}
+.bottom-bar .bar-center {
+  flex: 0 0 auto; padding: 0 28px;
+  font-family: var(--serif); font-style: italic;
+  font-size: 17px; color: var(--terracotta-tint);
+  letter-spacing: 0; text-transform: none;
+  cursor: pointer; flex-direction: column; gap: 1px;
+}
+.bottom-bar .bar-center span {
+  font-family: var(--condensed); font-size: 9px;
+  color: rgba(255,255,255,0.45); font-weight: 600;
+  letter-spacing: 0.24em; text-transform: uppercase;
+}
+ 
+.day-nav-bottom { display: none; } /* navegació alternativa — ocult en favor de .bottom-bar */
+ 
+/* ─── BOTÓ D'IMPRESSIÓ ─── */
+.print-btn {
+  position: fixed; bottom: 72px; right: 24px;
+  width: 172px; text-align: center;
+  background: var(--ink); color: var(--paper);
+  border: none; padding: 14px 22px;
+  font-family: var(--condensed);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  cursor: pointer; z-index: 100;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+  transition: background 0.2s;
+  white-space: nowrap; line-height: 1;
+}
+.print-btn:hover { background: var(--terracotta); }
+ 
+/* ─── BOTÓ D'IMPRESSIÓ NOMÉS DEL RESUM (nou a v9, unificat visualment a v11) ─── */
+/* Segon botó, independent del .print-btn general, situat just a sobre. Mateix
+   estil visual EXACTE que .print-btn (mateix color, mida, pes I AMPLADA) —
+   només es diferencien pel text i la posició vertical. L'amplada fixa
+   (width: 172px) és obligatòria als dos botons perquè els vores verticals
+   coincideixin sempre, independentment de si el text és "Resum" o "Tot"
+   (nou a v14 — abans cada botó tenia una amplada diferent segons el text). */
+.print-btn-summary {
+  position: fixed; bottom: 122px; right: 24px;
+  width: 172px; text-align: center;
+  background: var(--ink); color: var(--paper);
+  border: none; padding: 14px 22px;
+  font-family: var(--condensed);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  cursor: pointer; z-index: 100;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+  transition: background 0.2s;
+  white-space: nowrap; line-height: 1;
+}
+.print-btn-summary:hover { background: var(--terracotta); }
+ 
+/* ─── SECCIÓ RESUM DE SORTIDA (nou a v9) ─── */
+.summary-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0 48px; margin: 24px 0 40px;
+}
+.summary-block {
+  border-top: 1px solid var(--ink);
+  padding-top: 18px; margin-bottom: 32px;
+}
+.summary-block h3 {
+  font-family: var(--condensed);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--terracotta); margin-bottom: 14px;
+}
+.summary-row {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 10px 0; border-bottom: 1px solid var(--rule-soft);
+  font-family: var(--sans); font-size: 13.5px; color: var(--ink-soft);
+}
+.summary-row strong { color: var(--ink); font-weight: 600; }
+.summary-row .val { text-align: right; font-family: var(--serif); font-style: italic; color: var(--ink); }
+@media (max-width: 760px) {
+  .summary-grid { grid-template-columns: 1fr; }
+}
+/* Impressió selectiva: quan s'activa via JS (veure JAVASCRIPT COMPLET), s'afegeix
+   la classe .print-summary-only al <body>, que amaga tot excepte #resum */
+@media print {
+  body.print-summary-only .cover,
+  body.print-summary-only .toc,
+  body.print-summary-only .day-nav-top,
+  body.print-summary-only .bottom-bar,
+  body.print-summary-only [id^="dia"],
+  body.print-summary-only #reserves,
+  body.print-summary-only #allotjament,
+  body.print-summary-only #palladi,
+  body.print-summary-only #gastro,
+  body.print-summary-only #logistica,
+  body.print-summary-only .doc-footer { display: none !important; }
+}
+ 
+/* ─── PEU DE PÀGINA ─── */
+.doc-footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.55);
+  text-align: center; padding: 72px 32px;
+  margin-top: 96px;
+}
+.doc-footer p {
+  font-family: var(--serif); font-size: 36px; font-style: italic;
+  color: var(--terracotta-tint); margin-bottom: 16px;
+  font-weight: 300; letter-spacing: -0.005em;
+}
+.doc-footer small {
+  font-family: var(--condensed); font-size: 10.5px;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+ 
+/* ─── SCROLL I ANCLES ─── */
+html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
+/* scroll-margin-top: 72px s'aplica a TOTS els ID d'ancle del document:
+   #top, #dia0, #dia1 ... #dia(N), #reserves, #palladi, #gastro, #logistica */
+ 
+/* ─── IMPRESSIÓ ─── */
+@media print {
+  .no-print, .day-nav-top, .bottom-bar, .print-btn, .print-btn-summary { display: none !important; }
+  body { padding: 0; font-size: 12px; background: white; }
+  .cover { min-height: auto; margin-top: 0; }
+  .cover-inner { padding: 60px 40px; }
+  .page-break { page-break-before: always; }
+  .day-card { page-break-inside: avoid; }
+  .section-header { page-break-after: avoid; }
+  .culture-toggle { page-break-inside: avoid; }
+  .culture-toggle summary::before { display: none; }
+  /* Nou a v8 — evita que una fila d'horari o el bloc de pressupost es
+     parteixin entre dues pàgines del PDF: */
+  .schedule tr { page-break-inside: avoid; }
+  .budget-box { page-break-inside: avoid; }
+  .villa-card { page-break-inside: avoid; }
+  /* NOTA: display:block!important aquí NO revela el contingut — Chrome/Edge
+     ignoren l'override durant la paginació d'impressió. El fix real és per
+     JavaScript (veure event beforeprint/afterprint, més avall). Aquesta regla
+     només amaga la fletxa +/- quan sí que s'obre via JS. */
+  /* Pas 9: en imprimir, sortir del mode una secció */
+  body.section-view .cover,
+  body.section-view .content > .toc,
+  body.section-view .content > [id],
+  body.section-view .doc-footer {
+    display: block !important;
+  }
+  body.section-view .cover {
+    display: flex !important;
+    min-height: auto !important;
+    max-height: none !important;
+    margin-top: 0 !important;
+  }
+  body.section-view .content {
+    display: block !important;
+  }
+}
+
+/* ─── MODE UNA SECCIÓ (pas 9) — pantalla, no impressió ─── */
+body.section-view .cover,
+body.section-view .content > .toc,
+body.section-view .content > [id],
+body.section-view .doc-footer {
+  display: none !important;
+}
+
+body.section-view[data-active-section="top"] .cover {
+  display: flex !important;
+  min-height: auto !important;
+  max-height: min(52vh, 520px);
+  margin-top: -56px;
+}
+
+body.section-view[data-active-section="top"] .content {
+  display: none !important;
+}
+
+body.section-view:not([data-active-section="top"]) .content {
+  display: block !important;
+}
+
+body.section-view[data-active-section="menu"] .content > .toc,
+body.section-view[data-active-section="menu"] .content > #menu {
+  display: block !important;
+}
+
+body.section-view[data-active-section="resum"] .content > #resum,
+body.section-view[data-active-section="reserves"] .content > #reserves,
+body.section-view[data-active-section="allotjament"] .content > #allotjament,
+body.section-view[data-active-section="gastro"] .content > #gastro,
+body.section-view[data-active-section="logistica"] .content > #logistica {
+  display: block !important;
+}
+
+body.section-view[data-active-section="dia0"] .content > #dia0,
+body.section-view[data-active-section="dia1"] .content > #dia1,
+body.section-view[data-active-section="dia2"] .content > #dia2,
+body.section-view[data-active-section="dia3"] .content > #dia3,
+body.section-view[data-active-section="dia4"] .content > #dia4,
+body.section-view[data-active-section="dia5"] .content > #dia5,
+body.section-view[data-active-section="dia6"] .content > #dia6,
+body.section-view[data-active-section="dia7"] .content > #dia7,
+body.section-view[data-active-section="dia8"] .content > #dia8,
+body.section-view[data-active-section="dia9"] .content > #dia9 {
+  display: block !important;
+}
+
+body.section-view[data-active-section="logistica"] .doc-footer {
+  display: block !important;
+}
+
+body.section-view[data-active-section="top"] .cover-inner {
+  padding: 48px var(--pad-x) 56px;
+}
+
+/* ─── CAPA RÀPIDA DEL DIA (pas 12) — pantalla, dins cada #diaN ─── */
+body.section-view[data-active-section^="dia"] .route-list li:has(.route-num.principal) {
+  background: var(--paper-warm);
+  padding: 12px 14px;
+  margin: 6px 0;
+  border-left: 3px solid var(--terracotta);
+  border-bottom-color: transparent;
+}
+body.section-view[data-active-section^="dia"] .route-list li:has(.route-num.principal) .route-time {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+body.section-view[data-active-section^="dia"] .route-list li:has(.route-quick) {
+  align-items: flex-start;
+  padding: 10px 0;
+}
+body.section-view[data-active-section^="dia"] .route-list li:has(.route-quick) .route-num {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  background: var(--rule);
+  color: var(--ink-mute);
+  margin-top: 2px;
+}
+body.section-view[data-active-section^="dia"] .route-quick {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  margin: 0;
+}
+body.section-view[data-active-section^="dia"] .route-quick-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+body.section-view[data-active-section^="dia"] .route-quick-summary::-webkit-details-marker {
+  display: none;
+}
+body.section-view[data-active-section^="dia"] .route-quick-summary::marker {
+  content: '';
+}
+body.section-view[data-active-section^="dia"] .route-quick-summary::after {
+  content: 'Més';
+  flex-shrink: 0;
+  font-family: var(--condensed);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  border: 1px solid var(--rule);
+  padding: 3px 8px;
+  line-height: 1.2;
+}
+body.section-view[data-active-section^="dia"] .route-quick[open] .route-quick-summary::after {
+  content: 'Menys';
+}
+body.section-view[data-active-section^="dia"] .route-quick-body {
+  padding: 10px 0 4px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+body.section-view[data-active-section^="dia"] .route-quick:not([open]) .route-quick-body {
+  display: none;
+}
+body.section-view[data-active-section^="dia"] .day-card > .culture-toggle:not([open]) .culture-body,
+body.section-view[data-active-section^="dia"] .route-culture:not([open]) .culture-body {
+  display: none;
+}
+body.section-view[data-active-section^="dia"] .gmaps-btn::after {
+  content: ' · punts principals *';
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+  margin-left: 4px;
+}
+@media print {
+  body .route-quick,
+  body .route-quick[open] {
+    display: block;
+  }
+  body .route-quick-summary {
+    display: none !important;
+  }
+  body .route-quick-body {
+    display: block !important;
+    padding: 0;
+  }
+}
+
+/* ─── RESPONSIVE MÒBIL (v30: Android/iPhone/iPad, sense scroll horitzontal) ─── */
+@media (max-width: 760px) {
+  .content { padding: 48px 16px 64px; width: 100%; max-width: 100%; }
+  .cover-inner { padding: 64px 20px 64px; }
+  .cover-meta { grid-template-columns: 1fr 1fr; }
+  .cover-meta-item:nth-child(3n) { border-right: 1px solid rgba(255,255,255,0.12); }
+  .cover-meta-item:nth-child(2n) { border-right: none; padding-right: 0; }
+  .cover-meta-item:nth-child(n+3) { padding-top: 18px; margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); }
+  .section-header { grid-template-columns: 48px 1fr; gap: 12px; margin-top: 48px; }
+  .section-number { font-size: 48px; }
+  .section-title-group h2 { font-size: 26px; }
+  .day-photo, .day-photo-wrap { height: 220px; max-height: 220px; }
+  .day-header { padding: 20px; grid-template-columns: 1fr; gap: 12px; }
+  .day-km { text-align: left; }
+  .day-km-value { font-size: 38px; }
+  .schedule td { padding: 12px 0 !important; display: block; }
+  .schedule-time { width: auto; }
+  .schedule-place { width: auto; padding-top: 4px !important; }
+  .toc-grid { grid-template-columns: 1fr; gap: 0; }
+  .urgent-row, .resto-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+  .urgent-cell, .resto-cell { padding: 4px 0; }
+  .gastro-grid { grid-template-columns: 1fr; }
+  .gastro-dishes { border-left: none; padding-left: 0; padding-top: 0; }
+  .gastro-zone { padding-bottom: 8px; }
+  .day-nav-top a { padding: 0 12px; gap: 8px; }
+  .print-btn, .print-btn-summary { display: none; }
+  .budget-table td { white-space: normal !important; }
+  .budget-table td:last-child { white-space: nowrap !important; }
+  .route-actions-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .route-actions-row .gmaps-btn,
+  .route-actions-row .budget-toggle summary {
+    width: 100%;
+    height: auto !important;
+    min-height: 48px;
+    white-space: normal !important;
+    overflow: hidden;
+    text-overflow: clip;
+    letter-spacing: 0.08em;
+    font-size: 11px;
+    line-height: 1.3;
+    padding: 12px 14px !important;
+  }
+  .route-actions-row .budget-toggle .budget-box { grid-column: 1; }
+}
+
+  </style>
+</head>
+<body>
+
+<nav class="day-nav-top" id="main-nav">
+  <a href="#top" onclick="setActive(this)"><span class="nav-day">·</span>Portada</a>
+  <a href="#resum" onclick="setActive(this)"><span class="nav-day">→</span>Resum</a>
+  <a href="#resum-visites" onclick="setActive(this)"><span class="nav-day">◎</span>Resum de visites</a>
+  <a href="#reserves" onclick="setActive(this)"><span class="nav-day">★</span>Reserves</a>
+  <a href="#allotjament" onclick="setActive(this)"><span class="nav-day">⌂</span>Allotjament</a>
+  <a href="#dia0" onclick="setActive(this)"><span class="nav-day">1</span>Dc 30 · Arribada</a>
+  <a href="#dia1" onclick="setActive(this)"><span class="nav-day">2</span>Dj 31 · Cap d'any</a>
+  <a href="#dia2" onclick="setActive(this)"><span class="nav-day">3</span>Dv 1 · Florida</a>
+  <a href="#dia3" onclick="setActive(this)"><span class="nav-day">4</span>Ds 2 · Rioja</a>
+  <a href="#dia4" onclick="setActive(this)"><span class="nav-day">5</span>Dg 3 · Bilbao</a>
+  <a href="#dia5" onclick="setActive(this)"><span class="nav-day">6</span>Dl 4 · Añana</a>
+  <a href="#dia6" onclick="setActive(this)"><span class="nav-day">7</span>Dm 5 · Tornada</a>
+  <a href="#gastro" onclick="setActive(this)"><span class="nav-day">✦</span>Gastronomia</a>
+  <a href="#logistica" onclick="setActive(this)"><span class="nav-day">◆</span>Logística</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Itinerari · Nadal i Cap d'Any 2026/2027</div>
+    <div class="cover-title">Vitoria-Gasteiz<br><em>i la Rioja Alavesa</em></div>
+    <div class="cover-subtitle">Casc antic · Cap d'Any · Reis · Laguardia · Bilbao · Valle Salado d'Añana</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><label>Dates</label><span>Dc 30 de desembre de 2026 a dm 5 de gener de 2027 (6 nits)</span></div>
+      <div class="cover-meta-item"><label>Trasllat</label><span>Cotxe propi · Lleida – Vitoria · arribada 19:00</span></div>
+      <div class="cover-meta-item"><label>Base</label><span>Casa d'intercanvi · Av. de las Naciones Unidas 5, 3º B</span></div>
+      <div class="cover-meta-item"><label>Viatgers</label><span>2 persones</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="toc" id="menu">
+    <h3>Contingut del document</h3>
+    <div class="toc-grid" style="margin-bottom: 28px;">
+      <a href="#resum" class="toc-item" onclick="scrollToSection('#resum')"><span class="toc-num">→</span><span class="toc-text">Resum de sortida</span></a>
+      <a href="#resum-visites" class="toc-item" onclick="scrollToSection('#resum-visites')"><span class="toc-num">◎</span><span class="toc-text">Resum de visites</span></a>
+      <a href="#reserves" class="toc-item" onclick="scrollToSection('#reserves')"><span class="toc-num">★</span><span class="toc-text">Reserves urgents</span></a>
+      <a href="#gastro" class="toc-item" onclick="scrollToSection('#gastro')"><span class="toc-num">✦</span><span class="toc-text">Què tastar</span></a>
+      <a href="#logistica" class="toc-item" onclick="scrollToSection('#logistica')"><span class="toc-num">◆</span><span class="toc-text">Logística i pressupost</span></a>
+    </div>
+    <table class="km-table">
+      <tr><th>Dia</th><th>Activitat principal</th><th>Km a peu</th></tr>
+      <tr><td><a href="#dia0" onclick="scrollToSection('#dia0')" class="ext">Dia 1 · Dc 30/12</a></td><td>Lleida – Vitoria i passeig nocturn</td><td class="km-num">~5 (est.)</td></tr>
+      <tr><td><a href="#dia1" onclick="scrollToSection('#dia1')" class="ext">Dia 2 · Dj 31/12</a></td><td>Casc antic, catedral i Cap d'Any</td><td class="km-num">~9 (est.)</td></tr>
+      <tr><td><a href="#dia2" onclick="scrollToSection('#dia2')" class="ext">Dia 3 · Dv 01/01</a></td><td>La Florida, Belén i Salburua</td><td class="km-num">~8 (est.)</td></tr>
+      <tr><td><a href="#dia3" onclick="scrollToSection('#dia3')" class="ext">Dia 4 · Ds 02/01</a></td><td>Rioja Alavesa: Laguardia i Elciego</td><td class="km-num">~5 (est.)</td></tr>
+      <tr><td><a href="#dia4" onclick="scrollToSection('#dia4')" class="ext">Dia 5 · Dg 03/01</a></td><td>Bilbao</td><td class="km-num">~9 (est.)</td></tr>
+      <tr><td><a href="#dia5" onclick="scrollToSection('#dia5')" class="ext">Dia 6 · Dl 04/01</a></td><td>Valle Salado d'Añana i Estíbaliz</td><td class="km-num">~4 (est.)</td></tr>
+      <tr><td><a href="#dia6" onclick="scrollToSection('#dia6')" class="ext">Dia 7 · Dm 05/01</a></td><td>Fournier i tornada a Lleida</td><td class="km-num">~3 (est.)</td></tr>
+      <tr><td><strong>TOTAL</strong></td><td></td><td class="km-num"><strong>~43 (est.)</strong></td></tr>
+    </table>
+  </div>
+
+
+  <div id="resum">
+    <div class="section-header"><div class="section-number">→</div><div class="section-title-group"><h2>Resum de sortida</h2><p>Tot l'essencial, d'un cop d'ull</p></div></div>
+    <div class="summary-grid">
+      <div class="summary-block">
+        <h3>Trasllat · Lleida – Vitoria-Gasteiz (cotxe propi)</h3>
+        <div class="summary-row"><span>Sortida</span><span class="val">Dc 30/12/2026, ~14:00 de Lleida (a decidir)</span></div>
+        <div class="summary-row"><span>Arribada</span><span class="val">19:00 (hora prevista)</span></div>
+        <div class="summary-row"><span>Ruta</span><span class="val">AP-2/A-2 → Saragossa → AP-68/A-68 → Vitoria. ~430 km, ~4 h 15–4 h 30 <span class="pend">(a verificar amb GPS)</span></span></div>
+        <div class="summary-row"><span>Peatges</span><span class="val">AP-68 prevista gratuïta des del novembre 2026 <span class="pend">(a verificar)</span>; si no, ~26 € (tarifa 2025)</span></div>
+        <div class="summary-row"><span>Tornada</span><span class="val">Dm 05/01/2027, sortida ~14:15, arribada ~19:00</span></div>
+      </div>
+      <div class="summary-block" id="allotjament">
+        <h3>Allotjament · casa d'intercanvi (HomeExchange) · RESERVAT</h3>
+        <div class="summary-row"><span>Adreça</span><span class="val"><a class="ext" href="https://www.google.com/maps/search/?api=1&query=Avenida+de+las+Naciones+Unidas+5%2C+3%C2%BA+B%2C+01015+Vitoria-Gasteiz" target="_blank">Avenida de las Naciones Unidas 5, 3º B, 01015 Vitoria-Gasteiz</a></span></div>
+        <div class="summary-row"><span>Dates</span><span class="val">30/12/2026 (arribada ~19:00) – 05/01/2027 · 6 nits</span></div>
+        <div class="summary-row"><span>Accés, claus i wifi</span><span class="val"><span class="pend">(pendents d'acordar amb els amfitrions)</span></span></div>
+        <div class="summary-row"><span>Aparcament</span><span class="val"><span class="pend">(a verificar amb els amfitrions)</span></span></div>
+        <div class="summary-row"><span>Distància al centre</span><span class="val">~2–3 km (Plaza de la Virgen Blanca) <span class="pend">(a verificar a Maps)</span></span></div>
+      </div>
+      <div class="summary-block">
+        <h3>Telèfons i emergències</h3>
+        <div class="summary-row"><span>Emergències</span><span class="val">112</span></div>
+        <div class="summary-row"><span>Assegurança de viatge</span><span class="val">No consta (cotxe i salut)</span></div>
+      </div>
+    </div>
+    <button class="print-btn-summary no-print" onclick="printSummaryOnly()">Imprimir · Resum</button>
+  </div>
+
+
+  <div id="resum-visites">
+    <div class="section-header"><div class="section-number">◎</div><div class="section-title-group"><h2>Resum de visites</h2><p>Totes les visites previstes, per dia, amb hora i adreça</p></div></div>
+    <p class="visites-nota">Horaris aproximats i pendents de confirmar. No hi són els trasllats, els dinars ni els sopars. Els enllaços obren Google Maps.</p>
+    <h3 class="visites-dia">Dc 30/12 · Lleida – Vitoria</h3>
+    <p class="visites-buit">Cap visita prevista (arribada i passeig nocturn per la Plaza de la Virgen Blanca).</p>
+    <h3 class="visites-dia">Dj 31/12 · Casc antic i Cap d'Any</h3>
+    <table class="km-table visites-taula"><tr><th>Hora</th><th>Lloc</th><th>Adreça</th></tr><tr><td>10:00</td><td><strong>Plaza de España i Los Arquillos</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Plaza+de+Espa%C3%B1a+Vitoria-Gasteiz" target="_blank" class="ext">Plaza de España, 01001 Vitoria-Gasteiz</a></td></tr><tr><td>11:00</td><td><strong>Catedral de Santa María</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Catedral+de+Santa+Mar%C3%ADa+Vitoria-Gasteiz" target="_blank" class="ext">Plaza Santa María, 01001 Vitoria-Gasteiz</a></td></tr><tr><td>17:00</td><td><strong>Gegants i cabezudos (kalejira)</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Plaza+de+la+Virgen+Blanca+Vitoria-Gasteiz" target="_blank" class="ext">Centre, Plaza de la Virgen Blanca</a></td></tr><tr><td>20:00</td><td><strong>La Cirila</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Plaza+de+la+Virgen+Blanca+Vitoria-Gasteiz" target="_blank" class="ext">Plaza de la Virgen Blanca, 01001 Vitoria-Gasteiz</a></td></tr></table>
+    <h3 class="visites-dia">Dv 01/01 · La Florida i Salburua</h3>
+    <table class="km-table visites-taula"><tr><th>Hora</th><th>Lloc</th><th>Adreça</th></tr><tr><td>12:00</td><td><strong>Parque de la Florida i Belén</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Parque+de+la+Florida+Vitoria-Gasteiz" target="_blank" class="ext">Parque de la Florida, 01008 Vitoria-Gasteiz</a></td></tr><tr><td>13:00</td><td><strong>Catedral Nueva (María Inmaculada)</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Catedral+de+Mar%C3%ADa+Inmaculada+Vitoria-Gasteiz" target="_blank" class="ext">Calle Cadena y Eleta, 01008 Vitoria-Gasteiz (a verificar)</a></td></tr><tr><td>16:00</td><td><strong>Parque de Salburua</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Parque+de+Salburua+Vitoria-Gasteiz" target="_blank" class="ext">Salburua, 01013 Vitoria-Gasteiz</a></td></tr></table>
+    <h3 class="visites-dia">Ds 02/01 · Rioja Alavesa</h3>
+    <table class="km-table visites-taula"><tr><th>Hora</th><th>Lloc</th><th>Adreça</th></tr><tr><td>10:30</td><td><strong>Laguardia (poble i muralla)</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Plaza+Mayor+Laguardia+%C3%81lava" target="_blank" class="ext">Plaza Mayor, 01300 Laguardia</a></td></tr><tr><td>11:30</td><td><strong>Visita a una bodega</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Bodega+Mayor+de+Migueloa+Laguardia" target="_blank" class="ext">Calle Mayor 20, 01300 Laguardia (opció Mayor de Migueloa)</a></td></tr><tr><td>16:00</td><td><strong>Marqués de Riscal (Gehry)</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Marqu%C3%A9s+de+Riscal+Elciego" target="_blank" class="ext">Calle Torrea 1, 01340 Elciego (a verificar)</a></td></tr></table>
+    <h3 class="visites-dia">Dg 03/01 · Bilbao</h3>
+    <table class="km-table visites-taula"><tr><th>Hora</th><th>Lloc</th><th>Adreça</th></tr><tr><td>10:30</td><td><strong>Museu Guggenheim Bilbao</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Museo+Guggenheim+Bilbao" target="_blank" class="ext">Avenida Abandoibarra 2, 48009 Bilbao</a></td></tr><tr><td>13:30</td><td><strong>Plaza Nueva i Siete Calles</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Plaza+Nueva+Bilbao" target="_blank" class="ext">Plaza Nueva, 48005 Bilbao</a></td></tr><tr><td>15:30</td><td><strong>Catedral de Santiago i Mercado de la Ribera</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Catedral+de+Santiago+Bilbao" target="_blank" class="ext">Casco Viejo, 48005 Bilbao</a></td></tr></table>
+    <h3 class="visites-dia">Dl 04/01 · Valle Salado i Estíbaliz</h3>
+    <table class="km-table visites-taula"><tr><th>Hora</th><th>Lloc</th><th>Adreça</th></tr><tr><td>10:45</td><td><strong>Valle Salado d'Añana</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Valle+Salado+de+A%C3%B1ana" target="_blank" class="ext">Salinas de Añana, 01426 Añana</a></td></tr><tr><td>15:45</td><td><strong>Santuari d'Estíbaliz</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Santuario+de+Nuestra+Se%C3%B1ora+de+Estibaliz" target="_blank" class="ext">Estíbaliz, Elburgo/Burgelu</a></td></tr></table>
+    <h3 class="visites-dia">Dm 05/01 · Tornada</h3>
+    <table class="km-table visites-taula"><tr><th>Hora</th><th>Lloc</th><th>Adreça</th></tr><tr><td>10:15</td><td><strong>Museu Fournier de Naipes</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Museo+Fournier+de+Naipes+de+%C3%81lava" target="_blank" class="ext">Calle Cuchillería 54, 01001 Vitoria-Gasteiz (a verificar)</a></td></tr><tr><td>11:30</td><td><strong>Arribada dels Reis (opcional)</strong></td><td><a href="https://www.google.com/maps/search/?api=1&query=Estaci%C3%B3n+Vitoria-Gasteiz" target="_blank" class="ext">Estació, Vitoria-Gasteiz (a verificar)</a></td></tr></table>
+  </div>
+
+
+  <div id="reserves">
+    <div class="section-header"><div class="section-number">★</div><div class="section-title-group"><h2>Reserves urgents</h2><p>Què cal reservar i quan</p></div></div>
+    <div class="urgents-grid">
+<div class="urgent-row"><div><strong>Sopar de Cap d'Any</strong></div><div>Zaldiaran o un altre restaurant (telèfon)</div><div>Dj 31/12, ~21:30 · reservar ja</div><div><span class="reserve-badge">CRÍTICA</span></div></div>
+<div class="urgent-row"><div><strong>Casa HomeExchange</strong></div><div>Acordar claus, aparcament i hora d'arribada</div><div>Abans de Dc 30/12, 19:00</div><div><span class="reserve-badge">RESERVAT ✓</span></div></div>
+<div class="urgent-row"><div><strong>Catedral de Santa María (visita)</strong></div><div><a class="ext" href="https://www.catedralvitoria.eus/" target="_blank">catedralvitoria.eus</a></div><div>Dj 31/12, ~11:00</div><div><span class="reserve-badge">ALTA</span></div></div>
+<div class="urgent-row"><div><strong>Guggenheim Bilbao</strong></div><div><a class="ext" href="https://www.guggenheim-bilbao.eus/en/plan-your-visit" target="_blank">guggenheim-bilbao.eus</a></div><div>Dg 03/01, 10:30</div><div><span class="reserve-badge">ALTA</span></div></div>
+<div class="urgent-row"><div><strong>Valle Salado d'Añana (visita guiada)</strong></div><div><a class="ext" href="https://www.vallesalado.com/en/" target="_blank">vallesalado.com</a> · tel. 945 351 111</div><div>Dl 04/01, ~10:45</div><div><span class="reserve-badge">ALTA</span></div></div>
+<div class="urgent-row"><div><strong>Bodega a Laguardia (visita i tast)</strong></div><div>Mayor de Migueloa o Ysios</div><div>Ds 02/01, ~11:30</div><div><span class="reserve-badge">ALTA</span></div></div>
+<div class="urgent-row"><div><strong>Marqués de Riscal (visita)</strong></div><div>Oficina de la bodega (a verificar)</div><div>Ds 02/01, ~16:00</div><div><span class="reserve-badge">RECOMANABLE</span></div></div>
+<div class="urgent-row"><div><strong>Museu Fournier</strong></div><div>Verificar horari a la web foral</div><div>Dm 05/01, 10:15</div><div><span class="reserve-badge">RECOMANABLE</span></div></div>
+<div class="urgent-row"><div><strong>Cavalcada de Reis</strong></div><div><a class="ext" href="https://www.gasteizhoy.com/programa-navidad-vitoria-2026-2027/" target="_blank">Programa de Nadal</a></div><div>Dm 05/01, 19:00 (a verificar)</div><div><span class="reserve-badge">RECOMANABLE</span></div></div>
+    </div>
+    <p class="visites-nota">Reconfirmeu preus i horaris a la web oficial la setmana abans de sortir (Nadal i Any Nou poden canviar els horaris habituals).</p>
+  </div>
+
+
+  <div id="dia0">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div class="section-title-group"><h2>Lleida – Vitoria</h2><p>30 de desembre de 2026</p></div>
+    </div>
+    <div class="day-card">
+      <details class="culture-toggle city-context"><summary>Context del país · Euskadi i Àlaba</summary><div class="culture-body"><h4>On som</h4><p>Àlaba (Araba) és la més meridional i interior de les tres províncies basques. Vitoria queda a la plana de l'Ebre alta, a uns 525 m, amb clima atlàntic fresc i humit: a gener, de 0 a 8 °C i possible boira o pluja (a verificar prediccions la setmana abans).</p><h4>Llengües</h4><p>A Euskadi s'hi parla euskera i castellà; a Vitoria el castellà és predominant, però els rètols són bilingües. Mots útils: «Kaixo» (hola), «Eskerrik asko» (gràcies), «Agur» (adéu), «Ongi etorri» (benvinguts).</p></div></details><details class="culture-toggle city-context"><summary>La ciutat · Vitòria-Gasteiz</summary><div class="culture-body"><h4>Què és</h4><p>Vitòria-Gasteiz (Vitoria-Gasteiz en castellà, Gasteiz en èuscar) és la capital d'Àlaba i la capital administrativa d'Euskadi: hi tenen la seu el Govern Basc i el Parlament Basc. És una ciutat plana, de mida mitjana (uns 250.000 habitants, a verificar), molt fàcil de recórrer a peu i en bicicleta.</p><h4>Caràcter</h4><p>Té fama de ser una de les ciutats més verdes d'Europa: va ser Capital Verda Europea el 2012 i està envoltada per l'«Anell Verd» (Anillo Verde), un cinturó de parcs i zones humides. El nucli medieval té forma d'ametlla i el·lipsi (la «Almendra medieval») i queda a un turó, amb els carrers concèntrics a sota de la catedral.</p><h4>Per què anar-hi</h4><p>Perquè combina un casc antic molt ben conservat i poc massificat, una cultura de «pintxos» i «poteo» molt viva i autèntica, parcs i natura a deu minuts i, a prop, la Rioja Alavesa, el Valle Salado d'Añana i Bilbao. En aquestes dates hi ha el Nadal basc: llums, noria a la Virgen Blanca, Belén, Cirila i gegants el 31/12 i cavalcada de Reis el 5/01.</p><div class="culture-links"><a class="ext" href="https://ca.wikipedia.org/wiki/Vitòria-Gasteiz" target="_blank">Viquipèdia (català) · Vitòria-Gasteiz</a></div></div></details><details class="culture-toggle city-context"><summary>La història de Vitòria</summary><div class="culture-body"><h4>Gasteiz i la Nova Victòria</h4><p>El lloc era un petit poblat anomenat Gasteiz. El 1181 el rei Sanç VI de Navarra «el Savi» el va refundar amb el nom de Nova Victòria (Nueva Victoria) i li va donar fur i muralles, per fer-hi una vila fortificada davant la frontera amb Castella (dada en dues fonts: Viquipèdia i turismo.euskadi.eus, a contrastar).</p><h4>Castella i els furs</h4><p>El 1200 la vila va passar a la Corona de Castella amb la conquesta d'Àlaba per Alfons VIII. El 1332 les comunitats alabeses es van incorporar voluntàriament a Castella (la «Voluntaria Entrega»), i Àlaba va mantenir un règim propi de furs que els seus governants juraven respectar (a contrastar amb dues fonts).</p><h4>1813: la batalla de Vitòria</h4><p>El 21 de juny de 1813 l'exèrcit anglo-hispano-portuguès de Wellington va derrotar les tropes de Josep Bonaparte a les portes de la ciutat. El monument de la batalla és a la plaça de la Virgen Blanca. Fou una de les batalles que van acabar la presència napoleònica a la península.</p><h4>Del segle XVIII al XXI</h4><p>A finals del XVIII el casc antic es va estendre amb la neoclàssica Plaza Nueva (hui Plaza de España) de Justo Antonio de Olaguíbel. Al segle XIX hi va néixer la fàbrica de naips d'Heraclio Fournier (1868) i, amb l'Estatut d'Autonomia de 1979-1980, la ciutat va ser designada capital de la comunitat autònoma basca (a contrastar).</p></div></details><details class="culture-toggle city-context"><summary>L'art de Vitòria</summary><div class="culture-body"><h4>Gòtic</h4><p>La Catedral de Santa María, anomenada «Catedral Vella», és gòtica i es va començar cap als segles XIII-XIV. Ha estat objecte d'una restauració molt coneguda («abierto por obras»), iniciada als anys noranta.</p><h4>Renaixement i neoclassicisme</h4><p>Els palaus del Paseo de Fray Francisco i de la Cuchillería són renaixentistes (s. XVI). La Plaza de España, amb Los Arquillos, és neoclàssica (s. XVIII).</p><h4>Contemporani</h4><p>El centre Artium (2002) és el museu d'art contemporani basc. La Catedral Nueva (María Inmaculada, neogòtica) es va fer entre 1907 i 1969.</p></div></details><details class="culture-toggle city-context"><summary>Costums, cultura popular i gastronomia</summary><div class="culture-body"><h4>El «poteo»</h4><p>Anar de pintxos i d'un tast de vi per diversos bars, a peu, amb la quadrilla. A Vitoria es fa especialment al casc antic (Cuchillería, Cuesta de San Francisco, Zapatería, Herrería) i a la zona de la Calle Dato i la Florida.</p><h4>Festes</h4><p>Les Fiestas de la Blanca, a l'agost, són les grans. En l'època de Nadal, els protagonistes són Olentzero i Mari Domingi (24/12), els gegants i cabezudos i la Cirila (31/12), i els Reis Mags (5/01).</p><h4>Menjar</h4><p>Patates a la importància (patatas a la importancia), carns a la brasa, pintxos, vi de la Rioja Alavesa, cafè i el Goxua (postre típic de Vitoria, amb pastís, crema i caramel).</p></div></details>
+      <div class="day-header">
+        <div class="day-header-left">
+          <div class="day-label">Dia 1 · Dimecres</div>
+          <div class="day-title">Lleida – Vitoria</div>
+          <div class="day-date">30 de desembre de 2026</div>
+        </div>
+        <div class="day-km">
+          <div class="day-km-value">~430</div><div class="day-km-label">km cotxe</div>
+          <div class="day-km-walk"><div class="day-km-walk-value">~5 (est.)</div><div class="day-km-walk-label">km a peu</div></div>
+        </div>
+      </div>
+      <div class="day-intro">Dia de carretera. Sortida a la tarda per arribar a les 19:00; passeig nocturn pel centre amb els llums de Nadal i sopar de pintxos.</div>
+      <div class="box box-warn"><span class="box-label">Abans de sortir</span>Comprovar l'estat de la AP-68 (peatge i obres), la previsió del temps (boira o gelades a l'entrada d'Àlaba) i que teniu l'adreça i el contacte dels amfitrions al mòbil.</div>
+      <div class="route-block">
+        <h3 class="sub">Recorregut del dia (en ordre)</h3>
+        <ol class="route-list">
+<li><span class="route-num principal">1</span><span><div class="route-item-header"><span class="route-time">~14:00</span><strong>Sortida de Lleida cap a Vitoria</strong></div>Ruta: AP-2/A-2 fins a Saragossa, i AP-68/A-68 per Logronyo fins a Vitoria. Uns <strong>~430 km</strong> i <strong>~4 h 15–4 h 30</strong> sense parades (a verificar amb el GPS). Una parada de mitja hora a mig camí (zona Tudela–Calahorra) per dinar o estirar les cames. Peatges: l'AP-68 estava previst que fos gratuïta des del novembre del 2026 <span class="pend">(a verificar al Ministeri/Avasa)</span>; si hi ha peatge, la tarifa de 2025 de Vitoria a Saragossa era de ~26 €.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">2</span><span><div class="route-item-header"><span class="route-time">19:00</span><strong>Arribada i check-in a la casa d'intercanvi</strong></div><strong>Avenida de las Naciones Unidas 5, 3º B, 01015 Vitoria-Gasteiz</strong>. Casa de HomeExchange. Confirmeu amb els amfitrions: com entrar (claus o caixa), on aparcar, wifi i normes. Aparcament: <span class="pend">(a verificar amb els amfitrions)</span>.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Avenida+de+las+Naciones+Unidas+5%2C+3%C2%BA+B%2C+01015+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num">3</span><span><div class="route-item-header"><span class="route-time">~20:15</span><strong>Passeig fins a la Plaza de la Virgen Blanca</strong></div>Uns 2–3 km des de casa fins al centre (a peu, uns 30–35 min, o amb bus/tramvia; ruta a verificar a Maps). Veureu els llums de Nadal i, a la plaça, la noria i el carrusel. En arribar, <strong>San Miguel</strong> i el <strong>monument a la batalla de 1813</strong> són a la mateixa plaça.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Plaza+de+la+Virgen+Blanca%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Plaza de la Virgen Blanca</summary><div class="culture-body"><h4>La plaça</h4><p>És el cor de la ciutat, entre el casc medieval i l'eixample. Té forma de petit triangle irregular, amb el monument a la batalla de Vitòria (1917) al mig i les cases amb miradors de vidre als costats. Es fa servir per a les festes de l'agost i les cantades de Cap d'Any.</p><h4>Sant Miquel</h4><p>A dalt de l'escalinata hi ha la església gòtica de San Miguel (segles XIV-XV), amb la imatge de la Virgen Blanca, patrona de la ciutat. Durant les festes de l'agost, el personatge de Celedón baixa des del campanar amb un paraigües.</p><h4>Nadal</h4><p>En aquestes dates la plaça és el centre de la il·luminació, amb la noria i el carrusel (Gasteiz Hoy, 01/12/2026).</p><div class="culture-links"><a class="ext" href="https://www.gasteizhoy.com/programa-navidad-vitoria-2026-2027/" target="_blank">Programa de Nadal 2026-27 · Gasteiz Hoy</a></div></div></details></span></li>
+<li><span class="route-num principal">4</span><span><div class="route-item-header"><span class="route-time">~20:45</span><strong>Sopar de pintxos</strong></div>Primera presa de contacte amb el «poteo». Veure les 3 opcions de sota.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Cuesta+de+San+Francisco%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · El poteo i els pintxos</summary><div class="culture-body"><h4>Com funciona</h4><p>Es va de bar en bar: una canya o un got de vi (un «zurito» o un «txikito») i un pintxo. Es paga a la barra al final o pintxo a pintxo. A Vitoria hi ha molt de pintxo calent «de la barra» i es mengen dret.</p><h4>Què demanar</h4><p>Pintxos clàssics: la tortilla, croquetes, el «Gilda», brochetas i, en època de bolets, els champis. Els bars més amb tradició mostren a la porta els concursos de pintxos que han guanyat.</p></div></details></span></li>
+        </ol>
+        <div class="route-actions-row"><a href="https://www.google.com/maps/dir/Lleida/Vitoria-Gasteiz/Avenida+de+las+Naciones+Unidas+5%2C+3%C2%BA+B%2C+01015+Vitoria-Gasteiz/Plaza+de+la+Virgen+Blanca+Vitoria-Gasteiz" target="_blank" class="gmaps-btn">Veure recorregut a Google Maps</a><details class="budget-toggle"><summary>Pressupost del recorregut</summary><div class="budget-box"><table class="budget-table"><tr><td>Concepte</td><td>Detall</td><td>1 pers.</td><td>2 pers.</td></tr><tr><td>TRANS.</td><td>Gasolina ~430 km (est. 28 l)</td><td>~21 €</td><td>~42 €</td></tr><tr><td>TRANS.</td><td>Peatge AP-68</td><td>0–26 €</td><td>0–26 €</td></tr><tr><td>ÀPAT</td><td>Sopar de pintxos (est.)</td><td>~25 €</td><td>~50 €</td></tr><tr class="budget-total"><td colspan="2"><strong>Subtotal</strong></td><td><strong>~46–72 €</strong></td><td><strong>~92–118 €</strong></td></tr></table><p class="budget-note">Totes les xifres són estimacions (est.). Preus d'entrada: consultar la web oficial abans d'anar-hi.</p></div></details></div>
+      </div>
+      <div class="box box-info"><span class="box-label">Dinar i sopar a prop · objectiu: màx. 5 min a peu</span><p><strong>Dinar</strong> · No aplica (dia de carretera; parada a mig camí, a lliure elecció).</p><ol></ol><p><strong>Sopar</strong> · màx. 5 min a peu des de la Virgen Blanca, no turístics</p><ol><li><strong>Bar Toloño</strong> · bar de pintxos de tota la vida, Cuesta de San Francisco 3. A ~5 min de la Virgen Blanca. tel. a verificar; horari a verificar. Pintxos 2–4 €, 8–15 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Bar+Tolo%C3%B1o+Cuesta+de+San+Francisco+3" target="_blank">Google Maps</a></li><li><strong>Sagartoki</strong> · barra de pintxos i asador, Calle Prado 18. A ~4 min de la Virgen Blanca. tel. a verificar; horari a verificar. 15–25 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Sagartoki+Calle+Prado+18" target="_blank">Google Maps</a></li><li><strong>El Siete</strong> · taberna de pintxos (chistorra, pebrots farcits), Calle Cuchillería 3 (a verificar numeració). A ~5 min de la Virgen Blanca. tel. a verificar; horari a verificar. 10–15 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=El+Siete+Calle+Cuchiller%C3%ADa+3+%28a+verificar+numeraci%C3%B3%29" target="_blank">Google Maps</a></li></ol><p class="visites-nota">Dades de cerques a webs oficials i guies (2017–2026). Telèfons i horaris sense verificar es marquen «a verificar»: truqueu abans d'anar-hi, sobretot els dies 31/12 i 01/01.</p></div>
+    </div>
+  </div>
+
+  <div id="dia1">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div class="section-title-group"><h2>Casc antic i Cap d'Any</h2><p>31 de desembre de 2026</p></div>
+    </div>
+    <div class="day-card">
+      
+      <div class="day-header">
+        <div class="day-header-left">
+          <div class="day-label">Dia 2 · Dijous</div>
+          <div class="day-title">Casc antic i Cap d'Any</div>
+          <div class="day-date">31 de desembre de 2026</div>
+        </div>
+        <div class="day-km">
+          <div class="day-km-value">—</div><div class="day-km-label">cotxe a casa</div>
+          <div class="day-km-walk"><div class="day-km-walk-value">~9 (est.)</div><div class="day-km-walk-label">km a peu</div></div>
+        </div>
+      </div>
+      <div class="day-intro">Dia llarg però pla: matí a la catedral i la muralla, tarda de gegants i Cirila, sopar de Cap d'Any. No són grans distàncies, però els horaris són festius.</div>
+      <div class="box box-info"><span class="box-label">Mercats i festes a l'aire lliure</span>Gegants i cabezudos (17:00) i la Cirila (20:00–21:00) són el punt fix del dia. Al matí, la Sant Silvestre vitoriana (cursa) pot afectar carrers (centre/Mendizabala): a verificar la sortida (<a class="ext" href="https://www.gasteizhoy.com/programa-navidad-vitoria-2026-2027/" target="_blank">programa oficial</a>).</div>
+      <div class="route-block">
+        <h3 class="sub">Recorregut del dia (en ordre)</h3>
+        <ol class="route-list">
+<li><span class="route-num">1</span><span><div class="route-item-header"><span class="route-time">~09:45</span><strong>De casa a la Plaza de España</strong></div>Trasllat al centre (bus o a peu, uns 30 min). Si preferiu, deixeu el cotxe a casa: el centre és compacte.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Plaza+de+Espa%C3%B1a%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">2</span><span><div class="route-item-header"><span class="route-time">10:00</span><strong>Plaza de España i Los Arquillos</strong></div>Plaça porticada neoclàssica; sortida del casc medieval cap a l'eixample. <strong>Los Arquillos</strong>, l'escala-passadís, connecten la plaça amb la Cuchillería.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Los+Arquillos%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Plaza de España i Los Arquillos</summary><div class="culture-body"><h4>Una plaça neoclàssica</h4><p>La Plaza Nueva (avui oficialment Plaza de España) es va construir a finals del segle XVIII, obra de l'arquitecte Justo Antonio de Olaguíbel, per donar a la ciutat una plaça pública quadrada i porticada. Va ser una de les obres més grans de l'urbanisme il·lustrat al País Basc.</p><h4>Los Arquillos</h4><p>És una gran galeria de passos coberts, amb arcs, que salva el desnivell entre la Plaza Nueva i el casc medieval. Va ser projectada també per Olaguíbel (c. 1787) i connecta la plaça amb la zona de la Cuchillería.</p><h4>A dalt, la plaça</h4><p>A la plaça hi ha l'Ajuntament. En aquestes dates hi pot haver activitats de Nadal; cal mirar l'agenda municipal (a verificar).</p></div></details></span></li>
+<li><span class="route-num principal">3</span><span><div class="route-item-header"><span class="route-time">11:00</span><strong>Catedral de Santa María (Catedral Vella)</strong> <span class="reserve-badge">RESERVAR</span> <span class="route-cost">consultar web</span></div>Visita a la catedral gòtica; la història de la restauració i el «triforio» (en cas de visita guiada, a reservar). Horari general: de dilluns a diumenge 10:00–14:00 i 16:00–19:00 (Turisme Euskadi; el 31/12 pot ser reduït: confirmar al 945 255 135 o a la web).<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Catedral+de+Santa+Mar%C3%ADa%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Catedral de Santa María</summary><div class="culture-body"><h4>Un temple-fortalesa</h4><p>La catedral va començar-se al segle XIII i XIV, sobre la muralla, com a temple gòtic fortificat. El seu aspecte de fortalesa és clar en el seu perfil. Va ser col·legiata de la vila i, des de 1862, catedral de la nova diòcesi, fins que els problemes estructurals en van obligar el tancament.</p><h4>Una restauració que s'ha fet visible</h4><p>Des dels anys noranta s'hi fa una gran restauració que ha estat oberta al públic («Abierto por obras»): els visitants poden veure els treballs i entendre l'edifici. Hi ha visites guiades (consulteu a la web quines i amb quin horari).</p><h4>Art</h4><p>Conserva portades gòtiques amb escultura policromada i obres d'art dels segles XIV-XVI (detall a contrastar amb la fitxa oficial de la catedral).</p><h4>Costums</h4><p>El conjunt és l'emblema de la ciutat; de prop, el barri és ple de bars i botigues, i a la Plaza de Santa María hi ha un ambient tranquil.</p><div class="culture-links"><a class="ext" href="https://www.catedralvitoria.eus/" target="_blank">catedralvitoria.eus</a></div></div></details></span></li>
+<li><span class="route-num">4</span><span><div class="route-item-header"><span class="route-time">12:30</span><strong>Casc antic: Plaza del Machete, San Pedro i muralla</strong></div>Passeig per la Cuchillería i els trams de muralla. La tradició lliga el jurament dels furs d'Àlaba al «machete» (matxet) i a l'entorn de San Miguel i la Plaza del Machete <span class="pend">(a verificar a l'oficina de turisme)</span>.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Plaza+del+Machete%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">5</span><span><div class="route-item-header"><span class="route-time">13:30</span><strong>Dinar de pintxos o menú al casc antic</strong></div>Veure les 3 opcions de sota.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Calle+Cuchiller%C3%ADa%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">6</span><span><div class="route-item-header"><span class="route-time">16:00</span><strong>Palaus del casc antic (exterior)</strong></div>Passeig exterior pels palaus renaixentistes de la Cuchillería (el Palacio de Bendaña, que acull el Museu Fournier, és al mateix carrer) i del Paseo de Fray Francisco. El museu és millor deixar-lo per al dia 5.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Palacio+de+Benda%C3%B1a%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">7</span><span><div class="route-item-header"><span class="route-time">17:00</span><strong>Gegants i cabezudos pels carrers del centre</strong></div>El 31/12 la comparsa de gegants i cabezudos recorre el centre per la tarda (Gasteiz Hoy anuncia la sortida «des de les 17:00»; recorregut i hora de 2026 <span class="pend">(a verificar)</span>). Una festa viva molt del vostre gust.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Plaza+de+la+Virgen+Blanca%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Gegants i cabezudos de Vitoria</summary><div class="culture-body"><h4>La comparsa</h4><p>Els gegants i cabezudos de Vitoria són una comparsa tradicional d'una ciutat. Surten per les festes de l'agost, i el 31 de desembre el costum és acomiadar l'any amb una kalejira (cercavila) pel centre.</p><h4>Què veureu</h4><p>Gegants de cartó i tela amb música de dolçaina i tambor; cabezudos que persegueixen els nens. És una cercavila tradicional, segura i amb molts nens; ideal per fer fotos.</p><h4>La cirila</h4><p>Després es canta la Cirila, una cançó popular que és el tancament de l'any a la plaça (vegeu el punt següent).</p><div class="culture-links"><a class="ext" href="https://www.gasteizhoy.com/gigantes-y-cabezudos-kalejira-nochevieja-vitoria-2026/" target="_blank">Gigantes y cabezudos 2026 · Gasteiz Hoy</a></div></div></details></span></li>
+<li><span class="route-num principal">8</span><span><div class="route-item-header"><span class="route-time">20:00</span><strong>La Cirila a la Plaza de la Virgen Blanca</strong></div>Cançons populars des de les 20:00; cap a les 21:00 s'hi canta la Cirila (segons l'edició anterior; <span class="pend">(a confirmar el 2026)</span>). Moltes famílies i colles hi van abans del sopar.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Plaza+de+la+Virgen+Blanca%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · La Cirila</summary><div class="culture-body"><h4>Què és</h4><p>La Cirila és una cançó popular que els vitorians canten per acomiadar l'any. Fins fa uns anys es feia a La Unión; l'edició anterior (2025) la va situar a la Plaza de la Virgen Blanca, a prop del bar Deportivo Alavés (Gasteiz Hoy).</p><h4>Un ritual col·lectiu</h4><p>És un ritual de barri: gent de tota edat canta plegada, sovint amb coristes i música; no cal saber-la. Si voleu cantar, es reparteixen cançoners.</p><div class="culture-links"><a class="ext" href="https://www.gasteizhoy.com/la-cirila-nochevieja-vino-caliente-la-union/" target="_blank">La Cirila · Gasteiz Hoy</a></div></div></details></span></li>
+<li><span class="route-num principal">9</span><span><div class="route-item-header"><span class="route-time">21:30</span><strong>Sopar de Cap d'Any i les dotze campanades</strong></div>Sopar a un restaurant reservat (veure sota). Les 12 campanades: a la plaça, a casa o en un cotillón (de pagament, a verificar). Si voleu menjar raïms a la Virgen Blanca, aneu-hi amb temps.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Plaza+de+la+Virgen+Blanca%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+        </ol>
+        <div class="route-actions-row"><a href="https://www.google.com/maps/dir/Plaza+de+Espa%C3%B1a+Vitoria-Gasteiz/Catedral+de+Santa+Mar%C3%ADa+Vitoria-Gasteiz/Plaza+del+Machete+Vitoria-Gasteiz/Plaza+de+la+Virgen+Blanca+Vitoria-Gasteiz" target="_blank" class="gmaps-btn">Veure recorregut a Google Maps</a><details class="budget-toggle"><summary>Pressupost del recorregut</summary><div class="budget-box"><table class="budget-table"><tr><td>Concepte</td><td>Detall</td><td>1 pers.</td><td>2 pers.</td></tr><tr><td>ENT.</td><td>Catedral (visita)</td><td>consultar web</td><td>consultar web</td></tr><tr><td>ÀPAT</td><td>Dinar de pintxos (est.)</td><td>~20 €</td><td>~40 €</td></tr><tr><td>ÀPAT</td><td>Sopar de Cap d'Any (est.)</td><td>~50–90 €</td><td>~100–180 €</td></tr><tr class="budget-total"><td colspan="2"><strong>Subtotal</strong></td><td><strong>~70–110 € + entrada</strong></td><td><strong>~140–220 € + entrades</strong></td></tr></table><p class="budget-note">Totes les xifres són estimacions (est.). Preus d'entrada: consultar la web oficial abans d'anar-hi.</p></div></details></div>
+      </div>
+      <div class="box box-info"><span class="box-label">Dinar i sopar a prop · objectiu: màx. 5 min a peu</span><p><strong>Dinar</strong> · màx. 5 min a peu del casc antic</p><ol><li><strong>Jalas-Leku</strong> · bar de pintxos (tortilla, croquetes), Calle Cuchillería 23. A ~3 min de la catedral. tel. a verificar; horari a verificar. 15–20 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Jalas-Leku+Calle+Cuchiller%C3%ADa+23" target="_blank">Google Maps</a></li><li><strong>Txolarre Taberna</strong> · taberna de pintxos, Calle Cuchillería 19. A ~3 min de la catedral. tel. a verificar; horari a verificar. 15–20 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Txolarre+Taberna+Calle+Cuchiller%C3%ADa+19" target="_blank">Google Maps</a></li><li><strong>Erkiaga</strong> · pintxos d'autor, Calle Herrería-Errementari 38. A ~5 min de la Plaza del Machete. tel. a verificar; horari a verificar. 15–25 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Erkiaga+Calle+Herrer%C3%ADa-Errementari+38" target="_blank">Google Maps</a></li></ol><p><strong>Sopar</strong> · Cap d'Any · cal reservar ja</p><ol><li><strong>Zaldiaran</strong> · restaurant amb guia Michelin, Avenida Gasteiz 21 (a verificar). A uns 15 min a peu del centre; reserva imprescindible. tel. a verificar; horari a verificar. sopar de gala: preu a consultar <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Restaurante+Zaldiaran+Vitoria-Gasteiz" target="_blank">Google Maps</a></li><li><strong>Idoia</strong> · bar-restaurant de la Cuchillería, Calle Cuchillería. A ~3 min de la Virgen Blanca. tel. a verificar; horari a verificar. a verificar menú 31/12 (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Idoia+Calle+Cuchiller%C3%ADa" target="_blank">Google Maps</a></li><li><strong>Jango Taberna</strong> · taberna, Calle Cuchillería. A ~3 min de la Virgen Blanca. tel. a verificar; horari a verificar. a verificar menú 31/12 (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Jango+Taberna+Calle+Cuchiller%C3%ADa" target="_blank">Google Maps</a></li></ol><p class="visites-nota">Dades de cerques a webs oficials i guies (2017–2026). Telèfons i horaris sense verificar es marquen «a verificar»: truqueu abans d'anar-hi, sobretot els dies 31/12 i 01/01.</p></div>
+    </div>
+  </div>
+
+  <div id="dia2">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div class="section-title-group"><h2>Any Nou: La Florida i Salburua</h2><p>1 de gener de 2027</p></div>
+    </div>
+    <div class="day-card">
+      
+      <div class="day-header">
+        <div class="day-header-left">
+          <div class="day-label">Dia 3 · Divendres</div>
+          <div class="day-title">Any Nou: La Florida i Salburua</div>
+          <div class="day-date">1 de gener de 2027</div>
+        </div>
+        <div class="day-km">
+          <div class="day-km-value">—</div><div class="day-km-label">cotxe a casa</div>
+          <div class="day-km-walk"><div class="day-km-walk-value">~8 (est.)</div><div class="day-km-walk-label">km a peu</div></div>
+        </div>
+      </div>
+      <div class="day-intro">Dia festiu i tranquil: parc, Belén i zona humida. Quasi tot a l'aire lliure, ja que moltes coses són tancades.</div>
+      <div class="box box-info"><span class="box-label">Pla B de pluja</span>Si plou, canvieu Salburua per museus si obren (Artium, Fournier: horari 01/01 a verificar) o per un cafè a la Calle Dato. El Belén és cobert.</div><div class="box box-info"><span class="box-label">Mercats i festes a l'aire lliure</span>El mercat de Nadal de La Florida és tancat el matí del 01/01 (Movelia). Cal confirmar l'horari de la tarda.</div>
+      <div class="route-block">
+        <h3 class="sub">Recorregut del dia (en ordre)</h3>
+        <ol class="route-list">
+<li><span class="route-num">1</span><span><div class="route-item-header"><span class="route-time">11:00</span><strong>Matí lent</strong></div>Dia festiu (Any Nou): museus i comerços tancats o amb horari reduït, i el mercat de Nadal de la Florida tancat al matí (Movelia). Esmorzar tard i trasllat a La Florida.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Parque+de+la+Florida%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">2</span><span><div class="route-item-header"><span class="route-time">12:00</span><strong>Parque de la Florida i el Belén</strong> <span class="route-cost">gratuït (a verificar)</span></div>El parc és el cor del Nadal vitorià: el Belén monumental (horari 01/01 <span class="pend">(a verificar)</span>), la pista de gel (sense tobogan) i el mercat navideño. Entrada al Belén normalment lliure.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Parque+de+la+Florida%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Parque de la Florida</summary><div class="culture-body"><h4>El parc</h4><p>El Parque de la Florida és un dels parcs més antics i coneguts de Vitoria, d'origen decimonònic, amb arbres grans i passejos; és la gran zona de passeig del centre (detalls a contrastar).</p><h4>El Belén</h4><p>El Belén de la Florida és un nacimiento de gran format que es munta cada Nadal; Gasteiz Hoy el defineix com «el Belén més bonic del món» (expressió periodística). Té personatges i escenaris artesanals.</p><h4>Nadal al parc</h4><p>Aquest any hi ha també la pista de gel, el mercat navideño i Olentzero i Mari Domingi al baserri del Palacio de Zulueta (Gasteiz Hoy).</p><div class="culture-links"><a class="ext" href="https://www.gasteizhoy.com/programa-navidad-vitoria-2026-2027/" target="_blank">Programa de Nadal · Gasteiz Hoy</a></div></div></details></span></li>
+<li><span class="route-num principal">3</span><span><div class="route-item-header"><span class="route-time">13:00</span><strong>Catedral Nueva (María Inmaculada) i Paseo de Fray Francisco</strong></div>Passeig per un dels paseos més bonics de Vitoria, amb palaus renaixentistes i la catedral neogòtica a l'extrem. Interior de la Catedral Nueva (horari 01/01 <span class="pend">(a verificar)</span>).<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Catedral+de+Mar%C3%ADa+Inmaculada%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Catedral Nueva</summary><div class="culture-body"><h4>Un projecte llarg</h4><p>La Catedral de María Inmaculada, la Catedral Nueva, és d'estil neogòtic. Es va començar el 1907 i es va acabar cap al 1969 (a contrastar), en un llarg procés per dotar de seu la diòcesi creada el 1862.</p><h4>Fray Francisco</h4><p>El Paseo de Fray Francisco és un passeig de palaus i de cases nobles del Renaixement i del Barroc que uneix la catedral nova amb el centre. És la zona noble de la ciutat vella.</p></div></details></span></li>
+<li><span class="route-num principal">4</span><span><div class="route-item-header"><span class="route-time">14:00</span><strong>Dinar</strong></div>Veure les 3 opcions de sota (Calle Dato / Florida).<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Calle+Dato%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">5</span><span><div class="route-item-header"><span class="route-time">16:00</span><strong>Anillo Verde: Salburua i Ataria</strong> <span class="route-cost">gratuït</span></div>Passeig pla per les zones humides de Salburua, Ramsar; observatoris d'ocells. Anada en bus o cotxe (uns 10–15 min); passeig de ~5 km. Ataria (centre d'interpretació) i horari 01/01 <span class="pend">(a verificar)</span>. Llum fins a les 18:15 aprox.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Parque+de+Salburua%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Anillo Verde i Salburua</summary><div class="culture-body"><h4>Un cinturó verd</h4><p>L'Anillo Verde és un conjunt de parcs i boscos que rodegen la ciutat; va ser un dels motius pels quals Vitoria va ser Capital Verda Europea el 2012.</p><h4>Salburua</h4><p>Salburua és una zona humida protegida i una de les més importants del sud d'Europa en aus aquàtiques d'hivern (a verificar); hi ha passeres de fusta i observatoris, tots plans.</p><h4>A gener</h4><p>A l'hivern hi ha aus migratòries (ànecs, ocells aquàtics) i el paisatge amb boira és molt bonic; porteu botes i roba d'abric.</p></div></details></span></li>
+<li><span class="route-num">6</span><span><div class="route-item-header"><span class="route-time">18:30</span><strong>Tornada i descans</strong></div>Tornada a casa. Sopar lleuger.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Avenida+de+las+Naciones+Unidas+5%2C+3%C2%BA+B%2C+01015+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+        </ol>
+        <div class="route-actions-row"><a href="https://www.google.com/maps/dir/Parque+de+la+Florida+Vitoria-Gasteiz/Catedral+de+Mar%C3%ADa+Inmaculada+Vitoria-Gasteiz/Parque+de+Salburua+Vitoria-Gasteiz" target="_blank" class="gmaps-btn">Veure recorregut a Google Maps</a><details class="budget-toggle"><summary>Pressupost del recorregut</summary><div class="budget-box"><table class="budget-table"><tr><td>Concepte</td><td>Detall</td><td>1 pers.</td><td>2 pers.</td></tr><tr><td>TRANS.</td><td>Bus/cotxe a Salburua (est.)</td><td>~2 €</td><td>~4 €</td></tr><tr><td>ÀPAT</td><td>Dinar + sopar (est.)</td><td>~45 €</td><td>~90 €</td></tr><tr class="budget-total"><td colspan="2"><strong>Subtotal</strong></td><td><strong>~47 €</strong></td><td><strong>~94 €</strong></td></tr></table><p class="budget-note">Totes les xifres són estimacions (est.). Preus d'entrada: consultar la web oficial abans d'anar-hi.</p></div></details></div>
+      </div>
+      <div class="box box-info"><span class="box-label">Dinar i sopar a prop · objectiu: màx. 5 min a peu</span><p><strong>Dinar</strong> · Calle Dato / Florida, a 5 min a peu</p><ol><li><strong>Usokari</strong> · bar de pintxos, Calle Dato 25. A ~5 min de La Florida. tel. a verificar; horari a verificar. 15–20 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Usokari+Calle+Dato+25" target="_blank">Google Maps</a></li><li><strong>Saburdi</strong> · bar de pintxos, Calle Dato 32 (a verificar). A ~5 min de La Florida. tel. a verificar; horari a verificar. 15–20 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Saburdi+Calle+Dato+32+%28a+verificar%29" target="_blank">Google Maps</a></li><li><strong>Dolar</strong> · bar de pintxos (bolets), Calle Florida 26. A ~3 min de La Florida. tel. a verificar; horari a verificar. 15–20 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Dolar+Calle+Florida+26" target="_blank">Google Maps</a></li></ol><p><strong>Sopar</strong> · prop de casa o al centre</p><ol><li><strong>PerretxiCo</strong> · taverna de bolets i pintxos, Calle San Antonio 3. A uns 15 min a peu del centre. tel. a verificar; horari a verificar. 20–30 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=PerretxiCo+Calle+San+Antonio+3" target="_blank">Google Maps</a></li><li><strong>Tulipán de Oro</strong> · taverna, Calle Correría (a verificar nº). A ~5 min de la Virgen Blanca. tel. a verificar; horari a verificar. a verificar <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Tulip%C3%A1n+de+Oro+Calle+Correr%C3%ADa+%28a+verificar+n%C2%BA%29" target="_blank">Google Maps</a></li><li><strong>Sagartoki</strong> · asador, Calle Prado 18. A ~4 min de la Virgen Blanca. tel. a verificar; horari a verificar. 15–25 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Sagartoki+Calle+Prado+18" target="_blank">Google Maps</a></li></ol><p class="visites-nota">Dades de cerques a webs oficials i guies (2017–2026). Telèfons i horaris sense verificar es marquen «a verificar»: truqueu abans d'anar-hi, sobretot els dies 31/12 i 01/01.</p></div>
+    </div>
+  </div>
+
+  <div id="dia3">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <div class="section-title-group"><h2>Rioja Alavesa: Laguardia i Elciego</h2><p>2 de gener de 2027</p></div>
+    </div>
+    <div class="day-card">
+      
+      <div class="day-header">
+        <div class="day-header-left">
+          <div class="day-label">Dia 4 · Dissabte</div>
+          <div class="day-title">Rioja Alavesa: Laguardia i Elciego</div>
+          <div class="day-date">2 de gener de 2027</div>
+        </div>
+        <div class="day-km">
+          <div class="day-km-value">~150</div><div class="day-km-label">km cotxe</div>
+          <div class="day-km-walk"><div class="day-km-walk-value">~5 (est.)</div><div class="day-km-walk-label">km a peu</div></div>
+        </div>
+      </div>
+      <div class="day-intro">Excursió d'un dia amb Vitoria com a camp base. Cotxe: ~70 km cada trajecte. Poble medieval, vi i arquitectura d'autor.</div>
+      <div class="box box-info"><span class="box-label">Mercats i festes</span>No he trobat esdeveniments confirmats a Laguardia el 02/01 (a verificar a l'oficina de turisme).</div>
+      <div class="route-block">
+        <h3 class="sub">Recorregut del dia (en ordre)</h3>
+        <ol class="route-list">
+<li><span class="route-num">1</span><span><div class="route-item-header"><span class="route-time">09:15</span><strong>Sortida cap a Laguardia</strong></div>~70 km (ruta a verificar a Maps), uns ~1 h. Aparcament gratuït fora de les muralles.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Laguardia%2C+%C3%81lava" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">2</span><span><div class="route-item-header"><span class="route-time">10:30</span><strong>Laguardia: poble emmurallat</strong></div>Poble medieval encimbellat al peu de la Sierra de Cantabria, amb vinyes a tot arreu i moltes cases amb cellers subterranis.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Plaza+Mayor%2C+Laguardia%2C+%C3%81lava" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Laguardia</summary><div class="culture-body"><h4>El poble</h4><p>Laguardia va ser una plaça forta navarresa a la frontera amb Castella; la tradició la fa refundar el 1164 per Sanç VI de Navarra (a contrastar). Encara conserva les muralles, diverses portes i un traçat medieval de carrers estrets.</p><h4>El subsòl</h4><p>Sota les cases hi ha molts «calados»: cellers excavats a la roca on es fa i es guarda el vi. Algunes bodegues es poden visitar.</p><h4>Santa María de los Reyes</h4><p>L'església de Santa María de los Reyes té una de les poques portades gòtiques policromades que es conserven a Europa, del segle XIV; es visita amb guia (a verificar horari i cita prèvia).</p><h4>El fabulista</h4><p>A Laguardia va néixer el 1745 Félix María Samaniego, fabulista il·lustrat, autor de les «Fábulas morales».</p><div class="culture-links"><a class="ext" href="https://turismo.euskadi.eus/en/tourist-offices/laguardia-tourist-office/webtur00-content/en/" target="_blank">Oficina de turisme de Laguardia</a></div></div></details></span></li>
+<li><span class="route-num principal">3</span><span><div class="route-item-header"><span class="route-time">11:30</span><strong>Visita a una bodega amb tast</strong> <span class="reserve-badge">RESERVAR</span> <span class="route-cost">consultar web</span></div>Visita a un celler subterrani amb tast. Opcions: <strong>Mayor de Migueloa</strong> (celler, hotel i restaurant; calle Mayor 20), o l'arquitectura de Calatrava a Bodegas Ysios. Cal reservar per telèfon o web; horaris i preus a verificar.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Bodega+Mayor+de+Migueloa+Laguardia" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · El vi de la Rioja Alavesa</summary><div class="culture-body"><h4>Un territori de vinya</h4><p>La Rioja Alavesa és la franja de la DOCa Rioja a la província d'Àlaba, entre l'Ebre i la Sierra de Cantabria. El raïm principal és el tempranillo, de maduració elegant per la protecció de la serra.</p><h4>Vi tradicional</h4><p>A més dels grans cellers, hi ha el «vi de cosechero» o «maceración carbónica»: un vi jove, afruitat, que es va elaborar durant molts anys a Laguardia i voltants.</p><h4>Arquitectura del vi</h4><p>La zona és coneguda per bodegues d'autor: Ysios (Santiago Calatrava, 2001) a Laguardia i el Marqués de Riscal (Frank Gehry, 2006) a Elciego.</p></div></details></span></li>
+<li><span class="route-num principal">4</span><span><div class="route-item-header"><span class="route-time">14:00</span><strong>Dinar a Laguardia</strong></div>Veure les 3 opcions de sota (calle Mayor).<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Calle+Mayor%2C+Laguardia%2C+%C3%81lava" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">5</span><span><div class="route-item-header"><span class="route-time">16:00</span><strong>Elciego: Marqués de Riscal</strong></div>A ~10 min en cotxe. Vista exterior de l'edifici de Gehry (Ciudad del Vino); visites guiades a reservar (a verificar horari 02/01).<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Marqu%C3%A9s+de+Riscal+Elciego" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Marqués de Riscal i Gehry</summary><div class="culture-body"><h4>El celler històric</h4><p>Marqués de Riscal és un dels cellers més antics de la Rioja; la casa va ser fundada a mitjans del segle XIX i és una de les pioneres del vi de criança de Rioja (a contrastar).</p><h4>L'hotel de Gehry</h4><p>L'hotel de Frank Gehry (obert el 2006), amb teulades de titani rosa i daurat que s'assemblen a una cinta ondulant, forma part de l'anomenada «Ciudad del Vino»; és un exemple de la mateixa tendència del Guggenheim de Bilbao.</p></div></details></span></li>
+<li><span class="route-num">6</span><span><div class="route-item-header"><span class="route-time">17:15</span><strong>Mirador del Collado i tornada</strong></div>Última llum al mirador del Collado (Laguardia); sortida cap a Vitoria cap a les 18:00 per arribar a les 19:15.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Mirador+El+Collado%2C+Laguardia" target="_blank">Google Maps</a></div></span></li>
+        </ol>
+        <div class="route-actions-row"><a href="https://www.google.com/maps/dir/Vitoria-Gasteiz/Laguardia+Álava/Elciego+Álava/Vitoria-Gasteiz" target="_blank" class="gmaps-btn">Veure recorregut a Google Maps</a><details class="budget-toggle"><summary>Pressupost del recorregut</summary><div class="budget-box"><table class="budget-table"><tr><td>Concepte</td><td>Detall</td><td>1 pers.</td><td>2 pers.</td></tr><tr><td>TRANS.</td><td>Gasolina ~150 km (est.)</td><td>~7 €</td><td>~14 €</td></tr><tr><td>ENT.</td><td>Visita bodega amb tast (est.)</td><td>~15–25 €</td><td>~30–50 €</td></tr><tr><td>ÀPAT</td><td>Dinar (est.)</td><td>~30 €</td><td>~60 €</td></tr><tr><td>ÀPAT</td><td>Sopar (est.)</td><td>~20 €</td><td>~40 €</td></tr><tr class="budget-total"><td colspan="2"><strong>Subtotal</strong></td><td><strong>~72–82 €</strong></td><td><strong>~144–164 €</strong></td></tr></table><p class="budget-note">Totes les xifres són estimacions (est.). Preus d'entrada: consultar la web oficial abans d'anar-hi.</p></div></details></div>
+      </div>
+      <div class="box box-info"><span class="box-label">Dinar i sopar a prop · objectiu: màx. 5 min a peu</span><p><strong>Dinar</strong> · Laguardia (calle Mayor), a menys de 5 min a peu</p><ol><li><strong><a class="ext" href="https://turismo.euskadi.eus/es/restaurantes/restaurante-batzoki/webtur00-content/es/" target="_blank">Batzoki Rioja-Alavesa</a></strong> · cuina tradicional, Calle Mayor 22, Laguardia. Al mateix carrer. tel. +34 945 600 192; horari a verificar. 20–30 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Batzoki+Rioja-Alavesa+Calle+Mayor+22%2C+Laguardia" target="_blank">Google Maps</a></li><li><strong>Mayor de Migueloa</strong> · restaurant del celler, Calle Mayor 20, Laguardia. Al mateix carrer. tel. 945 606 187 / 945 600 187 (fonts discrepants, a verificar); horari a verificar. 30–45 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Mayor+de+Migueloa+Calle+Mayor+20%2C+Laguardia" target="_blank">Google Maps</a></li><li><strong>Sugar</strong> · bar-restaurant, Calle Paganos 35, Laguardia. A ~4 min de la Plaza Mayor. tel. +34 945 600 158; horari a verificar. 15–25 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Sugar+Calle+Paganos+35%2C+Laguardia" target="_blank">Google Maps</a></li></ol><p><strong>Sopar</strong> · tornada a Vitoria, prop de casa</p><ol><li><strong>Dolar</strong> · bar de pintxos, Calle Florida 26. Prop del centre. tel. a verificar; horari a verificar. 15–20 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Dolar+Calle+Florida+26" target="_blank">Google Maps</a></li><li><strong>Usokari</strong> · bar de pintxos, Calle Dato 25. Prop del centre. tel. a verificar; horari a verificar. 15–20 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Usokari+Calle+Dato+25" target="_blank">Google Maps</a></li><li><strong>El Siete</strong> · taberna, Calle Cuchillería 3 (a verificar). Prop del centre. tel. a verificar; horari a verificar. 10–15 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=El+Siete+Calle+Cuchiller%C3%ADa+3+%28a+verificar%29" target="_blank">Google Maps</a></li></ol><p class="visites-nota">Dades de cerques a webs oficials i guies (2017–2026). Telèfons i horaris sense verificar es marquen «a verificar»: truqueu abans d'anar-hi, sobretot els dies 31/12 i 01/01.</p></div>
+    </div>
+  </div>
+
+  <div id="dia4">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <div class="section-title-group"><h2>Bilbao</h2><p>3 de gener de 2027</p></div>
+    </div>
+    <div class="day-card">
+      
+      <div class="day-header">
+        <div class="day-header-left">
+          <div class="day-label">Dia 5 · Diumenge</div>
+          <div class="day-title">Bilbao</div>
+          <div class="day-date">3 de gener de 2027</div>
+        </div>
+        <div class="day-km">
+          <div class="day-km-value">~130</div><div class="day-km-label">km cotxe</div>
+          <div class="day-km-walk"><div class="day-km-walk-value">~9 (est.)</div><div class="day-km-walk-label">km a peu</div></div>
+        </div>
+      </div>
+      <div class="day-intro">Excursió a Bilbao (~1 h). Guggenheim, ria i Casco Viejo. És el dia de més gent a Bilbao: reserveu l'entrada.</div>
+      <div class="box box-info"><span class="box-label">Pla B de pluja</span>Bilbao plou molt a l'hivern: Guggenheim i mercat són coberts.</div>
+      <div class="route-block">
+        <h3 class="sub">Recorregut del dia (en ordre)</h3>
+        <ol class="route-list">
+<li><span class="route-num">1</span><span><div class="route-item-header"><span class="route-time">09:00</span><strong>Sortida cap a Bilbao</strong></div>~65 km per l'AP-68 o per la carretera nacional (a verificar peatges i obres a Maps), ~1 h. Aparcament subterrani a prop del Guggenheim (a verificar). Alternativa: autobús Vitoria–Bilbao (a verificar companyia).<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Guggenheim+Bilbao" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">2</span><span><div class="route-item-header"><span class="route-time">10:30</span><strong>Museu Guggenheim Bilbao</strong> <span class="reserve-badge">RESERVAR</span> <span class="route-cost">consultar web</span></div>Edifici de Frank Gehry i escultures exteriors (Puppy de Jeff Koons, Maman de Louise Bourgeois). Entrada: preu i horari a verificar (diumenge, 10:00–19:00 segons la web general). Reserva online recomanada.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Museo+Guggenheim+Bilbao" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Guggenheim Bilbao</summary><div class="culture-body"><h4>L'edifici</h4><p>Va ser inaugurat el 1997 i dissenyat per Frank Gehry, amb formes de titani, vidre i pedra calcària. Va canviar la imatge de Bilbao, ciutat industrial, i es va convertir en un símbol del «efecte Bilbao».</p><h4>A l'exterior</h4><p>El «Puppy» de Jeff Koons, un gos gegant cobert de flors, i «Maman» de Louise Bourgeois, una aranya de bronze, són les icones de l'entrada.</p><h4>Per què</h4><p>El museu és d'art contemporani; les exposicions canvien. Comproveu les exposicions vigents a la seva web.</p><div class="culture-links"><a class="ext" href="https://www.guggenheim-bilbao.eus/en/plan-your-visit" target="_blank">guggenheim-bilbao.eus</a></div></div></details></span></li>
+<li><span class="route-num principal">3</span><span><div class="route-item-header"><span class="route-time">12:30</span><strong>Passeig per la ria fins al Casco Viejo</strong></div>Passeig de ~2 km per la ria: pont Zubizuri (Calatrava), l'Ajuntament i el Teatro Arriaga al Casco Viejo.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Puente+Zubizuri+Bilbao" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">4</span><span><div class="route-item-header"><span class="route-time">13:30</span><strong>Dinar de pintxos a la Plaza Nueva</strong> <span class="route-cost">~20 €/p.</span></div>Plaça porticada neoclàssica amb molts bars de pintxos. Veure les 3 opcions de sota.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Plaza+Nueva%2C+Bilbao" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Bilbao, el Casco Viejo</summary><div class="culture-body"><h4>Les Siete Calles</h4><p>El nucli medieval de Bilbao són les «Siete Calles» (Somera, Artekale, Tendería, Belosticalle, Carnicería Vieja, Barrenkale i Barrenkale Barrena), entre la ria i la Plaza Nueva.</p><h4>Plaza Nueva</h4><p>Plaça de vianants, porticada, d'estil neoclàssic del segle XIX, plena de bars de pintxos; és el punt de trobada de la ciutat i, els diumenges, un mercat (a verificar).</p><h4>Mercado de la Ribera</h4><p>Al costat de la ria, aquest mercat Art Déco (1929) és un dels més grans coberts d'Europa. Els horaris de diumenge difereixen segons les fonts: confirmeu a mercadodelaribera.biz.</p></div></details></span></li>
+<li><span class="route-num principal">5</span><span><div class="route-item-header"><span class="route-time">15:30</span><strong>Catedral de Santiago i Mercado de la Ribera</strong></div>Catedral gòtica del segle XIV (a verificar visita) i, si obre, el Mercado de la Ribera i les seves barres.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Catedral+de+Santiago+Bilbao" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Catedral de Santiago</summary><div class="culture-body"><h4>Gòtic i camí</h4><p>La Catedral de Santiago és gòtica (s. XIV-XV) i és un punt del Camino de Santiago pel Cantàbric. La façana neogòtica és del segle XIX.</p></div></details></span></li>
+<li><span class="route-num">6</span><span><div class="route-item-header"><span class="route-time">17:00</span><strong>Tornada a Vitoria</strong></div>Sortida ~17:00, arribada ~18:15. Sopar prop de casa.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Avenida+de+las+Naciones+Unidas+5%2C+3%C2%BA+B%2C+01015+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+        </ol>
+        <div class="route-actions-row"><a href="https://www.google.com/maps/dir/Vitoria-Gasteiz/Museo+Guggenheim+Bilbao/Plaza+Nueva+Bilbao/Catedral+de+Santiago+Bilbao/Vitoria-Gasteiz" target="_blank" class="gmaps-btn">Veure recorregut a Google Maps</a><details class="budget-toggle"><summary>Pressupost del recorregut</summary><div class="budget-box"><table class="budget-table"><tr><td>Concepte</td><td>Detall</td><td>1 pers.</td><td>2 pers.</td></tr><tr><td>TRANS.</td><td>Gasolina ~130 km (est.)</td><td>~6 €</td><td>~12 €</td></tr><tr><td>TRANS.</td><td>Aparcament Bilbao (est.)</td><td>~12 €</td><td>~12 €</td></tr><tr><td>ENT.</td><td>Guggenheim (consultar web)</td><td>~16–20 €</td><td>~32–40 €</td></tr><tr><td>ÀPAT</td><td>Dinar i sopar (est.)</td><td>~45 €</td><td>~90 €</td></tr><tr class="budget-total"><td colspan="2"><strong>Subtotal</strong></td><td><strong>~79–83 €</strong></td><td><strong>~146–154 €</strong></td></tr></table><p class="budget-note">Totes les xifres són estimacions (est.). Preus d'entrada: consultar la web oficial abans d'anar-hi.</p></div></details></div>
+      </div>
+      <div class="box box-info"><span class="box-label">Dinar i sopar a prop · objectiu: màx. 5 min a peu</span><p><strong>Dinar</strong> · Plaza Nueva, a menys de 5 min a peu</p><ol><li><strong>Café Bar Bilbao</strong> · bar de pintxos, Plaza Nueva 6, Bilbao (a verificar). A la mateixa plaça. tel. a verificar; horari a verificar. 15–25 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Bar+Bilbao+Plaza+Nueva+6%2C+Bilbao+%28a+verificar%29" target="_blank">Google Maps</a></li><li><strong>Gure Toki</strong> · bar de pintxos, Plaza Nueva 12, Bilbao (a verificar). A la mateixa plaça. tel. a verificar; horari a verificar. 15–25 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Gure+Toki+Plaza+Nueva+12%2C+Bilbao+%28a+verificar%29" target="_blank">Google Maps</a></li><li><strong>Víctor Montes</strong> · bar i botiga, Plaza Nueva 8, Bilbao (a verificar). A la mateixa plaça. tel. a verificar; horari a verificar. 15–25 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=V%C3%ADctor+Montes+Plaza+Nueva+8%2C+Bilbao+%28a+verificar%29" target="_blank">Google Maps</a></li></ol><p><strong>Sopar</strong> · tornada a Vitoria, prop de casa</p><ol><li><strong>Dolar</strong> · pintxos, Calle Florida 26. Prop del centre. tel. a verificar; horari a verificar. 15–20 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Dolar+Calle+Florida+26" target="_blank">Google Maps</a></li><li><strong>PerretxiCo</strong> · bolets i pintxos, Calle San Antonio 3. Prop del centre. tel. a verificar; horari a verificar. 20–30 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=PerretxiCo+Calle+San+Antonio+3" target="_blank">Google Maps</a></li><li><strong>Jalas-Leku</strong> · pintxos, Calle Cuchillería 23. Prop del centre. tel. a verificar; horari a verificar. 15–20 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Jalas-Leku+Calle+Cuchiller%C3%ADa+23" target="_blank">Google Maps</a></li></ol><p class="visites-nota">Dades de cerques a webs oficials i guies (2017–2026). Telèfons i horaris sense verificar es marquen «a verificar»: truqueu abans d'anar-hi, sobretot els dies 31/12 i 01/01.</p></div>
+    </div>
+  </div>
+
+  <div id="dia5">
+    <div class="section-header">
+      <div class="section-number">6</div>
+      <div class="section-title-group"><h2>Valle Salado d'Añana i Estíbaliz</h2><p>4 de gener de 2027</p></div>
+    </div>
+    <div class="day-card">
+      
+      <div class="day-header">
+        <div class="day-header-left">
+          <div class="day-label">Dia 6 · Dilluns</div>
+          <div class="day-title">Valle Salado d'Añana i Estíbaliz</div>
+          <div class="day-date">4 de gener de 2027</div>
+        </div>
+        <div class="day-km">
+          <div class="day-km-value">~100</div><div class="day-km-label">km cotxe</div>
+          <div class="day-km-walk"><div class="day-km-walk-value">~4 (est.)</div><div class="day-km-walk-label">km a peu</div></div>
+        </div>
+      </div>
+      <div class="day-intro">Dia tranquil de natura i patrimoni: salinas milenàries al matí i romànic a la tarda. Passeig suau.</div>
+      <div class="box box-info"><span class="box-label">Pla B de pluja</span>El Valle Salado es visita amb pluja; si cal, a la tarda podeu veure Artium (a verificar horari de dilluns).</div>
+      <div class="route-block">
+        <h3 class="sub">Recorregut del dia (en ordre)</h3>
+        <ol class="route-list">
+<li><span class="route-num">1</span><span><div class="route-item-header"><span class="route-time">09:45</span><strong>Sortida cap al Valle Salado</strong></div>~35–40 km (~40 min; ruta a verificar a Maps).<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Valle+Salado+de+A%C3%B1ana" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">2</span><span><div class="route-item-header"><span class="route-time">10:45</span><strong>Valle Salado d'Añana: visita guiada</strong> <span class="reserve-badge">RESERVAR</span> <span class="route-cost">consultar web</span></div>Visita guiada pel conjunt salí: les eres (plataformes de fusta), els canals i les fonts salades. Obert tots els dies excepte 25/12 i 01/01; reserva recomanada (945 351 111). Horaris i preus d'hivern a verificar.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Valle+Salado+de+A%C3%B1ana" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Valle Salado d'Añana</summary><div class="culture-body"><h4>Una mina de sal a l'aire lliure</h4><p>Es tracta d'una salina d'interior que aprofita fonts d'aigua salada que provenen de roques d'origen marí molt antic (del Triàsic, uns 200 milions d'anys). L'aigua s'evapora en eres al sol.</p><h4>Mil·lenis d'història</h4><p>L'explotació de la sal en aquest lloc és mil·lenària; la sal d'Añana va ser un recurs econòmic clau de l'Edat Mitjana. Hi ha milers d'eres de fusta i pedra, restaurades per la Fundació Valle Salado.</p><h4>Visita</h4><p>Les visites guiades expliquen el procés de fer la sal. A l'hivern no es produeix sal, però el paisatge i els edificis es visiten. Hi ha botiga de sal i tallers (a verificar).</p><div class="culture-links"><a class="ext" href="https://www.vallesalado.com/en/" target="_blank">vallesalado.com</a></div></div></details></span></li>
+<li><span class="route-num principal">3</span><span><div class="route-item-header"><span class="route-time">13:30</span><strong>Dinar</strong></div>Opcions: dinar al Valle Salado o a la vila d'Añana (a verificar), o tornar i dinar a Vitoria. Veure sota.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Salinas+de+A%C3%B1ana" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">4</span><span><div class="route-item-header"><span class="route-time">15:45</span><strong>Santuari d'Estíbaliz</strong> <span class="route-cost">gratuït</span></div>Santuari romànic a ~11 km al nord-est de Vitoria. Visita de l'església i de la plaça; gratis. Horari (a verificar).<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Santuario+de+Nuestra+Se%C3%B1ora+de+Est%C3%ADbaliz" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Santuari d'Estíbaliz</summary><div class="culture-body"><h4>La Verge d'Àlaba</h4><p>El santuari és un temple romànic i és el centre de la devoció a la patrona d'Àlaba, la Verge d'Estíbaliz. La imatge és una talla romànica, tradicionalment datada al segle XII (a contrastar).</p><h4>Camí i ambient</h4><p>És una parada típica del Camí de Santiago per Àlaba; l'ambient és tranquil·lís i amb vistes a la plana.</p></div></details></span></li>
+<li><span class="route-num">5</span><span><div class="route-item-header"><span class="route-time">17:30</span><strong>Tornada a Vitoria</strong></div>Última llum. Sopar prop de casa.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Avenida+de+las+Naciones+Unidas+5%2C+3%C2%BA+B%2C+01015+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+        </ol>
+        <div class="route-actions-row"><a href="https://www.google.com/maps/dir/Vitoria-Gasteiz/Valle+Salado+de+A%C3%B1ana/Santuario+de+Estibaliz/Vitoria-Gasteiz" target="_blank" class="gmaps-btn">Veure recorregut a Google Maps</a><details class="budget-toggle"><summary>Pressupost del recorregut</summary><div class="budget-box"><table class="budget-table"><tr><td>Concepte</td><td>Detall</td><td>1 pers.</td><td>2 pers.</td></tr><tr><td>TRANS.</td><td>Gasolina ~100 km (est.)</td><td>~5 €</td><td>~10 €</td></tr><tr><td>ENT.</td><td>Valle Salado (consultar web)</td><td>~10–15 €</td><td>~20–30 €</td></tr><tr><td>ÀPAT</td><td>Dinar i sopar (est.)</td><td>~45 €</td><td>~90 €</td></tr><tr class="budget-total"><td colspan="2"><strong>Subtotal</strong></td><td><strong>~60–65 €</strong></td><td><strong>~120–130 €</strong></td></tr></table><p class="budget-note">Totes les xifres són estimacions (est.). Preus d'entrada: consultar la web oficial abans d'anar-hi.</p></div></details></div>
+      </div>
+      <div class="box box-info"><span class="box-label">Dinar i sopar a prop · objectiu: màx. 5 min a peu</span><p><strong>Dinar</strong> · Añana o Vitoria (a verificar)</p><ol><li><strong>Cafeteria del Valle Salado</strong> · cafeteria del conjunt, Valle Salado d'Añana. Al conjunt. tel. a verificar; horari a verificar. a verificar <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Cafeteria+del+Valle+Salado+Valle+Salado+d%27A%C3%B1ana" target="_blank">Google Maps</a></li><li><strong>Botiga del Valle Salado</strong> · productes per a un pícnic, Valle Salado d'Añana. Al conjunt. tel. a verificar; horari a verificar. a verificar <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Botiga+del+Valle+Salado+Valle+Salado+d%27A%C3%B1ana" target="_blank">Google Maps</a></li><li><strong>Bar de la vila d'Añana</strong> · a escollir sobre el terreny, Salinas de Añana. A la vila. tel. a verificar; horari a verificar. a verificar <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Bar+de+la+vila+d%27A%C3%B1ana+Salinas+de+A%C3%B1ana" target="_blank">Google Maps</a></li></ol><p><strong>Sopar</strong> · prop de casa</p><ol><li><strong>Toloño</strong> · pintxos, Cuesta de San Francisco 3. Prop del centre. tel. a verificar; horari a verificar. 8–15 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Tolo%C3%B1o+Cuesta+de+San+Francisco+3" target="_blank">Google Maps</a></li><li><strong>Erkiaga</strong> · pintxos d'autor, Herrería 38. Prop del centre. tel. a verificar; horari a verificar. 15–25 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Erkiaga+Herrer%C3%ADa+38" target="_blank">Google Maps</a></li><li><strong>Txolarre</strong> · pintxos, Cuchillería 19. Prop del centre. tel. a verificar; horari a verificar. 15–20 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Txolarre+Cuchiller%C3%ADa+19" target="_blank">Google Maps</a></li></ol><p class="visites-nota">Dades de cerques a webs oficials i guies (2017–2026). Telèfons i horaris sense verificar es marquen «a verificar»: truqueu abans d'anar-hi, sobretot els dies 31/12 i 01/01.</p></div>
+    </div>
+  </div>
+
+  <div id="dia6">
+    <div class="section-header">
+      <div class="section-number">7</div>
+      <div class="section-title-group"><h2>Fournier i tornada a Lleida</h2><p>5 de gener de 2027</p></div>
+    </div>
+    <div class="day-card">
+      
+      <div class="day-header">
+        <div class="day-header-left">
+          <div class="day-label">Dia 7 · Dimarts</div>
+          <div class="day-title">Fournier i tornada a Lleida</div>
+          <div class="day-date">5 de gener de 2027</div>
+        </div>
+        <div class="day-km">
+          <div class="day-km-value">~430</div><div class="day-km-label">km cotxe</div>
+          <div class="day-km-walk"><div class="day-km-walk-value">~3 (est.)</div><div class="day-km-walk-label">km a peu</div></div>
+        </div>
+      </div>
+      <div class="day-intro">Matí tranquil amb un museu curt, dinar de comiat i tornada. Opció: quedar-vos a veure la cavalcada de Reis.</div>
+      <div class="box box-info"><span class="box-label">Mercats i festes a l'aire lliure</span>Arribada dels Reis (11:00–12:00) i cavalcada (19:00), sense confirmar. Cal mirar el web de l'Ajuntament la setmana abans.</div>
+      <div class="route-block">
+        <h3 class="sub">Recorregut del dia (en ordre)</h3>
+        <ol class="route-list">
+<li><span class="route-num principal">1</span><span><div class="route-item-header"><span class="route-time">09:30</span><strong>Recollir i deixar la casa</strong></div>Recollir l'equipatge i netejar la casa segons les normes dels amfitrions. Check-out: <span class="pend">(hora a confirmar)</span>. Adreça: Avenida de las Naciones Unidas 5, 3º B, 01015 Vitoria-Gasteiz.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Avenida+de+las+Naciones+Unidas+5%2C+3%C2%BA+B%2C+01015+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">2</span><span><div class="route-item-header"><span class="route-time">10:15</span><strong>Museu Fournier de Naipes d'Àlaba</strong> <span class="route-cost">consultar web</span></div>Col·lecció de cartes del món, al Palacio de Bendaña (s. XVI). Horari: <span class="pend">(a verificar; els museus forals tenen horari fix tot l'any, de dimarts a diumenge)</span>.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Museo+Fournier+de+Naipes+de+%C3%81lava" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Museu Fournier de Naipes</summary><div class="culture-body"><h4>La fàbrica de cartes</h4><p>Heraclio Fournier va fundar el 1868 una fàbrica de naips a Vitoria; la seva col·lecció, més de 20.000 baralles segons el museu (a verificar), es va convertir en museu.</p><h4>El palau</h4><p>El museu és al Palacio de Bendaña, un palau renaixentista del segle XVI amb un pati interior, a la Calle Cuchillería.</p></div></details></span></li>
+<li><span class="route-num">3</span><span><div class="route-item-header"><span class="route-time">11:30</span><strong>Arribada dels Reis Mags (opcional)</strong></div>Segons la guia d'esdeveniments de Gasteiz Hoy, els Reis arriben en tren cap a les 11:00–12:00 el 05/01 <span class="pend">(a verificar el lloc i l'horari)</span>. És una festa molt viva, en el vostre estil.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Estaci%C3%B3n+de+Vitoria-Gasteiz" target="_blank">Google Maps</a></div><details class="culture-toggle route-culture"><summary>Saber-ne més · Els Reis a Vitoria</summary><div class="culture-body"><h4>La cavalcada</h4><p>El 5 de gener a la tarda hi ha la cavalcada de Reis (19:00, a verificar), aquest cop amb vehicles elèctrics i el tren turístic Gasteiztxo (Gasteiz Hoy). L'any 2026 va sortir de la plaça de Bilbao.</p><div class="culture-links"><a class="ext" href="https://www.gasteizhoy.com/programa-navidad-vitoria-2026-2027/" target="_blank">Programa de Nadal · Gasteiz Hoy</a></div></div></details></span></li>
+<li><span class="route-num principal">4</span><span><div class="route-item-header"><span class="route-time">12:45</span><strong>Dinar de comiat</strong></div>Veure les 3 opcions de sota.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Calle+Cuchiller%C3%ADa%2C+Vitoria-Gasteiz" target="_blank">Google Maps</a></div></span></li>
+<li><span class="route-num principal">5</span><span><div class="route-item-header"><span class="route-time">14:15</span><strong>Sortida cap a Lleida</strong></div>Ruta de tornada: ~430 km, ~4 h 30, arribada ~19:00. Parada a mig camí. Si voleu veure la cavalcada de les 19:00, podeu sortir el 06/01 (Reis, festiu); en aquest cas necessitareu una nit més: <strong>decisió vostra</strong>.<div class="route-links"><a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Lleida" target="_blank">Google Maps</a></div></span></li>
+        </ol>
+        <div class="route-actions-row"><a href="https://www.google.com/maps/dir/Avenida+de+las+Naciones+Unidas+5%2C+3%C2%BA+B%2C+01015+Vitoria-Gasteiz/Museo+Fournier+de+Naipes+Vitoria-Gasteiz/Lleida" target="_blank" class="gmaps-btn">Veure recorregut a Google Maps</a><details class="budget-toggle"><summary>Pressupost del recorregut</summary><div class="budget-box"><table class="budget-table"><tr><td>Concepte</td><td>Detall</td><td>1 pers.</td><td>2 pers.</td></tr><tr><td>TRANS.</td><td>Gasolina ~430 km (est.)</td><td>~21 €</td><td>~42 €</td></tr><tr><td>TRANS.</td><td>Peatge AP-68</td><td>0–26 €</td><td>0–26 €</td></tr><tr><td>ENT.</td><td>Fournier (consultar web)</td><td>—</td><td>—</td></tr><tr><td>ÀPAT</td><td>Dinar (est.)</td><td>~25 €</td><td>~50 €</td></tr><tr class="budget-total"><td colspan="2"><strong>Subtotal</strong></td><td><strong>~46–72 €</strong></td><td><strong>~92–118 €</strong></td></tr></table><p class="budget-note">Totes les xifres són estimacions (est.). Preus d'entrada: consultar la web oficial abans d'anar-hi.</p></div></details></div>
+      </div>
+      <div class="box box-info"><span class="box-label">Dinar i sopar a prop · objectiu: màx. 5 min a peu</span><p><strong>Dinar</strong> · Calle Cuchillería / casc antic</p><ol><li><strong>Idoia</strong> · bar-restaurant, Calle Cuchillería. Casc antic. tel. a verificar; horari a verificar. a verificar <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Idoia+Calle+Cuchiller%C3%ADa" target="_blank">Google Maps</a></li><li><strong>Jango Taberna</strong> · taberna, Calle Cuchillería. Casc antic. tel. a verificar; horari a verificar. a verificar <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=Jango+Taberna+Calle+Cuchiller%C3%ADa" target="_blank">Google Maps</a></li><li><strong>El Siete</strong> · taberna, Cuchillería 3 (a verificar). Casc antic. tel. a verificar; horari a verificar. 10–15 €/p. (est.) <a class="gmaps-btn" href="https://www.google.com/maps/search/?api=1&query=El+Siete+Cuchiller%C3%ADa+3+%28a+verificar%29" target="_blank">Google Maps</a></li></ol><p><strong>Sopar</strong> · No aplica (tornada)</p><ol></ol><p class="visites-nota">Dades de cerques a webs oficials i guies (2017–2026). Telèfons i horaris sense verificar es marquen «a verificar»: truqueu abans d'anar-hi, sobretot els dies 31/12 i 01/01.</p></div>
+    </div>
+  </div>
+
+
+  <div id="gastro">
+    <div class="section-header"><div class="section-number">✦</div><div class="section-title-group"><h2>Què tastar</h2><p>Plats i productes d'Àlaba, la Rioja Alavesa i Bilbao</p></div></div>
+    <div class="gastro-dishes">
+      <p><strong>Pintxos de barra</strong>: tortilla, croquetes, brochetas, bolets i el «Gilda» (olives, anxova i guindilla).</p>
+      <p><strong>Patatas a la importancia</strong>: patates arrebossades i guisades amb salsa de pernil; un plat típic d'Àlaba.</p>
+      <p><strong>Vi de la Rioja Alavesa</strong>: tempranillo, criança i «cosechero» jove, a Laguardia i Elciego.</p>
+      <p><strong>Goxua</strong>: postre típic de Vitoria, amb pastís, crema i caramel.</p>
+      <p><strong>Sal d'Añana</strong>: sal de l'interior, del Valle Salado, per a regalar.</p>
+      <p><strong>Idiazabal</strong>: formatge d'ovella fumat de la zona (a verificar origen).</p>
+      <p><strong>Pintxos de Bilbao</strong>: bacallà al pil-pil i «gernikako piperrak» (pebrots verds fregits).</p>
+    </div>
+  </div>
+
+
+  <div id="logistica">
+    <div class="section-header"><div class="section-number">◆</div><div class="section-title-group"><h2>Logística i pressupost</h2><p>Dades pràctiques i cost estimat</p></div></div>
+    <div class="box box-info"><span class="box-label">Viatgers</span>2 persones: ell (66 anys al viatge, 02/08/1960) i ella (63 anys, 29/09/1963). Descomptes sènior (+65): només ell, a les entrades que els apliquin (consultar web).</div>
+    <div class="box box-info"><span class="box-label">Cotxe</span>Vehicle propi. Lleida – Vitoria ~430 km (~4 h 30). Excursions: Rioja Alavesa ~150 km, Bilbao ~130 km, Añana + Estíbaliz ~100 km. Aparcament a Vitoria: <span class="pend">(a verificar amb els amfitrions i zona regulada)</span>. Gasolina i peatges estimats a la taula.</div>
+    <div class="box box-info"><span class="box-label">Allotjament</span>Casa d'intercanvi (HomeExchange): dades completes al Resum de sortida.</div>
+    <div class="box box-warn"><span class="box-label">Avisos</span>Dies 31/12, 01/01 i 05/01: horaris festius; truqueu abans de museus i restaurants. Gener a Vitoria: 0–8 °C, boira i pluja possibles; porteu abric i botes. Hores de llum: fins a ~18:15.</div>
+    <div class="box box-info">
+      <span class="box-label">Pressupost total estimat (2 persones; estimacions, no verificades)</span>
+      <table class="budget-table">
+        <tr><td>Dia</td><td>Concepte</td><td>1 pers.</td><td>2 pers.</td></tr>
+        <tr><td>Dc 30/12</td><td>Gasolina, peatge, sopar</td><td>~46–72 €</td><td>~92–118 €</td></tr>
+        <tr><td>Dj 31/12</td><td>Catedral, dinar i sopar de Cap d'Any</td><td>~70–110 € + entrada</td><td>~140–220 € + entrades</td></tr>
+        <tr><td>Dv 01/01</td><td>Trasllats i àpats</td><td>~47 €</td><td>~94 €</td></tr>
+        <tr><td>Ds 02/01</td><td>Rioja Alavesa (cotxe, bodega, àpats)</td><td>~72–82 €</td><td>~144–164 €</td></tr>
+        <tr><td>Dg 03/01</td><td>Bilbao (cotxe, aparcament, Guggenheim, àpats)</td><td>~79–83 €</td><td>~146–154 €</td></tr>
+        <tr><td>Dl 04/01</td><td>Valle Salado (cotxe, entrada, àpats)</td><td>~60–65 €</td><td>~120–130 €</td></tr>
+        <tr><td>Dm 05/01</td><td>Fournier, dinar, gasolina i peatge</td><td>~46–72 €</td><td>~92–118 €</td></tr>
+        <tr><td colspan="2">Allotjament (HomeExchange) i assegurança</td><td>quota plataforma (a verificar)</td><td>—</td></tr>
+        <tr class="budget-total"><td colspan="2"><strong>TOTAL ESTIMAT</strong></td><td><strong>~420–531 €</strong></td><td><strong>~828–998 €</strong></td></tr>
+      </table>
+      <p class="budget-note">Les entrades sense preu verificat s'han estimat o s'han deixat com a «consultar web». El total és orientatiu i no inclou les entrades sense preu (catedral, Fournier, Riscal).</p>
+    </div>
+    <div class="box box-info"><span class="box-label">Pendents abans de viatjar</span>Contacte i accés de la casa · peatge AP-68 · reserva del sopar de 31/12 · visites (catedral, Valle Salado, bodega, Guggenheim) · horaris i telèfons de restaurants · horaris del 01/01 · recorregut de gegants i Cirila · cavalcada de Reis · fotos del document (cap foto incrustada encara).</div>
+  </div>
+
+</div>
+
+<div class="doc-footer">
+  <p>Bon viatge!</p>
+  <small>Vitoria-Gasteiz i la Rioja Alavesa · 30/12/2026 – 05/01/2027 · planificació</small>
+</div>
+
+<div class="bottom-bar" id="bottom-bar">
+  <a id="bar-prev" class="bar-prev disabled">← Anterior</a>
+  <a id="bar-center" class="bar-center" href="#menu">↑ Menú<span id="bar-day-label">Portada</span></a>
+  <a id="bar-next" class="bar-next disabled">Següent →</a>
+</div>
+
+<button class="print-btn-summary no-print" onclick="printSummaryOnly()">Imprimir · Resum</button>
+<button class="print-btn no-print" onclick="window.print()">Imprimir · Tot</button>
+<script>
+/* JS canonic — adapta days[] a cada viatge. Mode pantalla: section-view (pas 9). */
+
+// Ordre Anterior/Següent — inclou menu (TOC) i Resum (veure estructura.md)
+const days = [
+  { id: 'top', label: "Portada", prev: null, next: 'menu' },
+  { id: 'menu', label: "Contingut", prev: 'top', next: 'resum' },
+  { id: 'resum', label: "Resum", prev: 'menu', next: 'resum-visites' },
+  { id: 'resum-visites', label: "Resum de visites", prev: 'resum', next: 'reserves' },
+  { id: 'reserves', label: "Reserves", prev: 'resum-visites', next: 'dia0' },
+  { id: 'dia0', label: "Dc 30 · Arribada", prev: 'reserves', next: 'dia1' },
+  { id: 'dia1', label: "Dj 31 · Cap d'any", prev: 'dia0', next: 'dia2' },
+  { id: 'dia2', label: "Dv 1 · Florida", prev: 'dia1', next: 'dia3' },
+  { id: 'dia3', label: "Ds 2 · Rioja", prev: 'dia2', next: 'dia4' },
+  { id: 'dia4', label: "Dg 3 · Bilbao", prev: 'dia3', next: 'dia5' },
+  { id: 'dia5', label: "Dl 4 · Añana", prev: 'dia4', next: 'dia6' },
+  { id: 'dia6', label: "Dm 5 · Tornada", prev: 'dia5', next: 'gastro' },
+  { id: 'gastro', label: "Gastronomia", prev: 'dia6', next: 'logistica' },
+  { id: 'logistica', label: "Logística", prev: 'gastro', next: null }
+];
+
+let currentDay = 'top';
+let activeSectionId = 'top';
+let printRestoreSection = null;
+
+function screenSectionId(rawId) {
+  if (!rawId || rawId === 'main-nav') return 'menu';
+  if (rawId === 'menu') return 'menu';
+  const el = document.getElementById(rawId);
+  if (!el) return null;
+  if (rawId === 'top' || el.classList.contains('cover')) return 'top';
+  if (el.parentElement && el.parentElement.classList.contains('content')) return rawId;
+  if (el.closest('#resum')) return 'resum';
+  return rawId;
+}
+
+function setActive(el) {
+  if (!el) return;
+  document.querySelectorAll('.day-nav-top a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function updateBottomBar(dayId) {
+  currentDay = dayId;
+  activeSectionId = dayId;
+  const d = days.find(x => x.id === dayId);
+  const prev = document.getElementById('bar-prev');
+  const next = document.getElementById('bar-next');
+  const label = document.getElementById('bar-day-label');
+  if (!d || !prev || !next || !label) return;
+
+  label.textContent = d.label;
+
+  if (d.prev) {
+    const prevD = days.find(x => x.id === d.prev);
+    prev.textContent = '← ' + (prevD ? prevD.label : '');
+    prev.classList.remove('disabled');
+    prev.setAttribute('data-target', '#' + d.prev);
+  } else {
+    prev.textContent = '← Inici';
+    prev.classList.add('disabled');
+    prev.removeAttribute('data-target');
+  }
+
+  if (d.next) {
+    const nextD = days.find(x => x.id === d.next);
+    next.textContent = (nextD ? nextD.label : '') + ' →';
+    next.classList.remove('disabled');
+    next.setAttribute('data-target', '#' + d.next);
+  } else {
+    next.textContent = 'Fi del viatge →';
+    next.classList.add('disabled');
+    next.removeAttribute('data-target');
+  }
+}
+
+function applySectionView(screenId, scrollToRawId) {
+  document.body.classList.add('section-view');
+  document.body.setAttribute('data-active-section', screenId);
+  window.scrollTo(0, 0);
+
+  if (scrollToRawId && scrollToRawId !== screenId) {
+    const sub = document.getElementById(scrollToRawId);
+    if (sub) {
+      requestAnimationFrame(() => {
+        sub.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+}
+
+function navigateToSection(href) {
+  const target = (href || '').replace('#', '');
+  if (!target) return;
+
+  const screenId = screenSectionId(target);
+  if (!screenId) return;
+
+  applySectionView(screenId, target !== screenId ? target : null);
+
+  let navLink = document.querySelector('.day-nav-top a[href="#' + target + '"]');
+  if (!navLink && screenId === 'resum') {
+    navLink = document.querySelector('.day-nav-top a[href="#resum"]');
+  }
+  if (!navLink && screenId === 'menu') {
+    navLink = document.querySelector('.day-nav-top a[href="#top"]');
+  }
+  if (navLink) setActive(navLink);
+
+  if (days.find(x => x.id === screenId)) {
+    updateBottomBar(screenId);
+  }
+}
+
+function scrollToSection(href) {
+  navigateToSection(href);
+}
+
+document.addEventListener('click', function(e) {
+  const link = e.target.closest('a[data-target], a[href^="#"]');
+  if (!link) return;
+  if (link.classList.contains('disabled')) return;
+  const t = link.getAttribute('data-target') || link.getAttribute('href');
+  if (!t || t === '#') return;
+  e.preventDefault();
+  navigateToSection(t);
+});
+
+function routeQuickTitle(contentSpan) {
+  const header = contentSpan.querySelector('.route-item-header');
+  if (header) {
+    const clone = header.cloneNode(true);
+    clone.querySelectorAll('.route-cost, .reserve-badge, .alt-restaurants').forEach(el => el.remove());
+    return clone.textContent.trim().replace(/\s+/g, ' ');
+  }
+
+  const strongTop = contentSpan.querySelector(':scope > strong');
+  if (strongTop) return strongTop.textContent.trim().replace(/\s+/g, ' ');
+
+  for (const node of contentSpan.childNodes) {
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      if (node.matches('details.culture-toggle, details.route-quick, details.alt-restaurants')) break;
+      if (node.matches('strong')) {
+        return node.textContent.trim().replace(/\s+/g, ' ');
+      }
+      if (node.matches('a.ext') && !node.closest('.culture-links')) {
+        const label = node.textContent.trim();
+        if (label && !/^Visit Porto\s/i.test(label)) return label;
+      }
+    } else if (node.nodeType === Node.TEXT_NODE) {
+      const chunk = node.textContent.trim();
+      if (!chunk) continue;
+      const dash = chunk.indexOf('—');
+      const head = (dash > 0 ? chunk.slice(0, dash) : chunk).trim();
+      if (head) return head.replace(/\s+/g, ' ');
+    }
+  }
+
+  const topLink = contentSpan.querySelector(':scope > a.ext');
+  if (topLink) return topLink.textContent.trim();
+
+  const text = contentSpan.textContent.trim();
+  const dash = text.indexOf('—');
+  if (dash > 0) return text.slice(0, dash).trim();
+  return text.length > 72 ? text.slice(0, 72) + '…' : text;
+}
+
+function initDayQuickLayer() {
+  document.querySelectorAll('.route-list li').forEach(li => {
+    if (li.dataset.routeQuickInit) return;
+    if (li.querySelector('.route-num.principal')) return;
+    if (li.querySelector('.route-item-header')) return;
+
+    const contentSpan = li.querySelector(':scope > span:last-of-type');
+    if (!contentSpan || contentSpan.querySelector('details.route-quick')) return;
+
+    const title = routeQuickTitle(contentSpan);
+    if (!title) return;
+
+    li.dataset.routeQuickInit = '1';
+
+    const details = document.createElement('details');
+    details.className = 'route-quick';
+
+    const summary = document.createElement('summary');
+    summary.className = 'route-quick-summary';
+    summary.textContent = title;
+
+    const body = document.createElement('div');
+    body.className = 'route-quick-body';
+    while (contentSpan.firstChild) {
+      body.appendChild(contentSpan.firstChild);
+    }
+
+    details.appendChild(summary);
+    details.appendChild(body);
+    contentSpan.appendChild(details);
+  });
+}
+
+function initSectionView() {
+  const barCenter = document.querySelector('#bar-center, .bar-center');
+  if (barCenter) {
+    barCenter.setAttribute('href', '#menu');
+    barCenter.setAttribute('data-target', '#menu');
+  }
+  initDayQuickLayer();
+  navigateToSection('#top');
+}
+
+function printSummaryOnly() {
+  document.body.classList.add('print-summary-only');
+  window.print();
+}
+
+let culturePrevOpenState = [];
+let routeQuickPrevOpen = [];
+
+window.addEventListener('beforeprint', () => {
+  printRestoreSection = document.body.getAttribute('data-active-section') || activeSectionId;
+  document.body.classList.remove('section-view');
+  document.body.removeAttribute('data-active-section');
+
+  culturePrevOpenState = Array.from(document.querySelectorAll('.culture-toggle')).map(d => d.open);
+  document.querySelectorAll('.culture-toggle').forEach(d => { d.open = true; });
+
+  routeQuickPrevOpen = Array.from(document.querySelectorAll('details.route-quick')).map(d => d.open);
+  document.querySelectorAll('details.route-quick').forEach(d => { d.open = true; });
+});
+
+window.addEventListener('afterprint', () => {
+  document.body.classList.remove('print-summary-only');
+
+  document.querySelectorAll('.culture-toggle').forEach((d, i) => {
+    d.open = culturePrevOpenState[i] ?? false;
+  });
+
+  document.querySelectorAll('details.route-quick').forEach((d, i) => {
+    d.open = routeQuickPrevOpen[i] ?? false;
+  });
+
+  if (printRestoreSection) {
+    document.body.classList.add('section-view');
+    document.body.setAttribute('data-active-section', printRestoreSection);
+    activeSectionId = printRestoreSection;
+  }
+});
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSectionView);
+} else {
+  initSectionView();
+}
+
+</script>
+</body>
+</html>
