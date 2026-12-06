@@ -1399,6 +1399,21 @@ body.section-view[data-active-section^="dia"] .gmaps-btn::after {
 @media (max-width: 760px) {
   .route-actions-row { flex-direction: column; align-items: stretch; }
 }
+
+/* ─── BARRA INFERIOR UNIFICADA (2026-12-06): 3 botons de la mateixa amplada i alçada (52 px) ───
+   Anterior | Menú | Següent. Abans el central tenia amplada pròpia i el text de la dreta feia 3 línies al mòbil. */
+.bottom-bar a, .bottom-bar .bar-prev, .bottom-bar .bar-next, .bottom-bar .bar-center {
+  flex: 1 1 0 !important; min-width: 0; width: 33.333%;
+  justify-content: center !important; text-align: center;
+  padding: 0 8px !important; box-sizing: border-box;
+  white-space: normal; line-height: 1.25; overflow: hidden;
+  border: none !important; box-shadow: inset 1px 0 0 rgba(255,255,255,0.08);
+}
+@media (max-width: 760px) {
+  .bottom-bar a { font-size: 10px; letter-spacing: 0.08em; gap: 4px; }
+  .bottom-bar .bar-center { font-size: 15px; }
+  .bottom-bar .bar-center span { font-size: 8px; letter-spacing: 0.12em; }
+}
 </style>
 </head>
 <body>
