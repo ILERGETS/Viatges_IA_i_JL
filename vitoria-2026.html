@@ -1327,7 +1327,23 @@ body.section-view[data-active-section^="dia"] .gmaps-btn::after {
   .route-actions-row .budget-toggle .budget-box { grid-column: 1; }
 }
 
-  </style>
+  
+/* ─── FIX MÒBIL (2026-12-06): cap desbordament horitzontal als desplegables «Saber-ne més» ni als pressupostos ───
+   Causes: (1) el <summary> de .route-culture tenia white-space:nowrap i el títol llarg ampliava tot l'ítem;
+   (2) el fill flex de .route-list li no tenia min-width:0; (3) la graella .route-actions-row amb 1fr (= minmax(auto,1fr))
+   creixia amb la taula de pressupost; (4) la taula tenia cel·les en nowrap. */
+.route-list li > span:last-child { min-width: 0; flex: 1 1 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .route-culture summary { white-space: normal !important; letter-spacing: 0.04em; }
+  .culture-body, .culture-body p, .culture-body h4 { max-width: 100%; overflow-wrap: anywhere; }
+  .route-actions-row { grid-template-columns: minmax(0, 1fr) !important; }
+  .route-actions-row > *, .route-actions-row .budget-box { min-width: 0; max-width: 100%; }
+  .route-actions-row .budget-box { overflow-x: auto; }
+  .budget-table { table-layout: fixed; width: 100%; }
+  .budget-table td { padding-right: 8px !important; overflow-wrap: anywhere; font-size: 12.5px; }
+  .budget-table td:last-child { white-space: normal !important; }
+}
+</style>
 </head>
 <body>
 
