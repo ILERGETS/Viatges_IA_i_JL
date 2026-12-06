@@ -1366,6 +1366,39 @@ body.section-view[data-active-section^="dia"] .gmaps-btn::after {
 .rest-price { font-size: 13px; color: var(--ink); font-weight: 600; margin-top: 2px; }
 .rest-item .gmaps-btn { margin-top: 8px; padding: 7px 14px; }
 .rest-item .gmaps-btn::after { content: none !important; }
+
+/* ─── BOTONS UNIFICATS (2026-12-06): mateixa amplada i alçada a mòbil, iPad i PC ───
+   Afecta TOTS els botons d'acció: .gmaps-btn (Google Maps), .budget-toggle summary (Pressupost)
+   i .route-culture.route-rest summary (Restaurants recomanats). NO afecta els «Saber-ne més» en línia.
+   Mida única: 320 px d'ample (a mòbil 100vw − 107 px, p. ex. 268 px a 375 px) × 48 px d'alt, text centrat, sense desbordar.
+   Variables: --btn-w i --btn-h. Qualsevol botó nou ha de reutilitzar aquesta mateixa classe/mida. */
+:root { --btn-w: min(320px, calc(100vw - 107px)); --btn-h: 48px; }  /* 107px = marges de pantalla + sagnat de les llistes: així tots els botons són iguals també a mòbil */
+.gmaps-btn,
+.budget-toggle summary,
+.route-culture.route-rest summary,
+.route-actions-row .gmaps-btn,
+.route-actions-row .budget-toggle summary,
+.rest-item .gmaps-btn {
+  display: flex !important; align-items: center; justify-content: center; text-align: center;
+  box-sizing: border-box !important;
+  width: var(--btn-w) !important; max-width: 100% !important;
+  height: var(--btn-h) !important; min-height: var(--btn-h) !important;
+  padding: 0 14px !important; margin: 14px 0 0 !important;
+  font-family: var(--condensed); font-size: 11px !important; font-weight: 600;
+  letter-spacing: 0.14em !important; text-transform: uppercase; line-height: 1.2 !important;
+  white-space: normal !important; overflow: hidden;
+  border: 1px solid var(--ink) !important; border-radius: 0;
+}
+.route-culture.route-rest summary { border-color: var(--terracotta) !important; color: var(--terracotta); }
+.rest-item .gmaps-btn { margin-top: 10px !important; }
+.gmaps-btn::after { content: none !important; }
+.route-actions-row { display: flex !important; flex-wrap: wrap; gap: 12px; align-items: flex-start; margin: 4px 0 28px; }
+.route-actions-row .gmaps-btn, .route-actions-row .budget-toggle summary { margin: 0 !important; }
+.route-actions-row .budget-toggle { display: contents !important; }
+.route-actions-row .budget-toggle .budget-box { flex-basis: 100%; width: 100%; margin: 8px 0 0; }
+@media (max-width: 760px) {
+  .route-actions-row { flex-direction: column; align-items: stretch; }
+}
 </style>
 </head>
 <body>
