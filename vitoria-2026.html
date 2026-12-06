@@ -1414,6 +1414,27 @@ body.section-view[data-active-section^="dia"] .gmaps-btn::after {
   .bottom-bar .bar-center { font-size: 15px; }
   .bottom-bar .bar-center span { font-size: 8px; letter-spacing: 0.12em; }
 }
+
+/* ─── FIX PORTADA I PESTANYA «RESUM DE VISITES» (2026-12-06) ───
+   1) .cover té max-height a la vista de portada i overflow:hidden: un títol de dues línies (p. ex. «Cap d’Any / a Gasteiz»)
+      quedava tallat per dalt i no es veia. Ara l'alçada creix amb el contingut (mínim min(52vh,520px)).
+   2) La pestanya #resum-visites no tenia regla per mostrar-se a la vista d'una secció (display:none) i quedava en blanc. */
+body.section-view[data-active-section="top"] .cover {
+  max-height: none !important;
+  min-height: min(52vh, 520px) !important;
+}
+body.section-view[data-active-section="resum-visites"] .content > #resum-visites {
+  display: block !important;
+}
+body.section-view[data-active-section="top"] .cover-inner { padding-top: 84px !important; }
+@media (max-width: 760px) {
+  .cover-title { font-size: clamp(44px, 13vw, 60px); }
+  .cover-meta { grid-template-columns: 1fr; }
+  .cover-meta-item, .cover-meta-item:nth-child(3n), .cover-meta-item:nth-child(n+4) {
+    border-right: none; padding: 10px 0; margin-top: 0; border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .cover-meta-item:first-child { border-top: none; }
+}
 </style>
 </head>
 <body>
